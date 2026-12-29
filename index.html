@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parag Petroleum — Shift Management</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --dark: #0f172a;
+      --green: #16a34a;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+      font-size: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    header .sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .user-bar { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-sm {
+      background: #334155;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+    /* Login Card */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+    }
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 22px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .login-card h2 { font-size: 20px; margin-bottom: 4px; color: var(--dark); }
+    .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .field { margin-bottom: 8px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(234,88,12,0.15);
+    }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .rollover-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* Nozzle Rows */
+    .nozzle-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 1fr 68px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .nozzle-label {
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 4px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .nz-p { background: #dcfce7; color: #166534; }
+    .nz-d { background: #dbeafe; color: #1e40af; }
+    .nz-diff {
+      text-align: right;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--dark);
+    }
+    .nz-err { color: var(--red); }
+
+    /* Dynamic Lists */
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .list-item button {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 15px;
+    }
+
+    /* Summary Box */
+    .summary {
+      background: #0f172a;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .sum-row.total {
+      border-top: 1px solid #334155;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .status-pill {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .st-ok { background: #14532d; color: #bbf7d0; }
+    .st-kami { background: #7f1d1d; color: #fecaca; }
+    .st-jasta { background: #1e3a8a; color: #bfdbfe; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: #16a34a; color: #fff; margin-top: 8px; }
+    .btn-outline {
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
+    td.num, th.num { text-align: right; }
+
+    /* Toast */
+    .msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .msg-err { background: #fee2e2; color: #991b1b; }
+    .msg-ok { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <h2>Parag Petroleum</h2>
+    <p>Sign in with your station account</p>
+    <div id="loginMsg" class="msg msg-err hidden"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button id="loginBtn" type="submit" class="btn btn-primary" style="margin-top:8px;">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="appScreen" class="hidden">
+  <header>
+    <div>
+      <h1>Parag Petroleum</h1>
+      <div id="headerSub" class="sub">IOCL Shift Settlement</div>
+    </div>
+    <div class="user-bar">
+      <span id="roleBadge" class="badge">STAFF</span>
+      <button id="logoutBtn" class="btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="appMsg" class="msg hidden"></div>
+
+    <!-- Role-Based Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tabShift">Shift Entry</button>
+      <button class="tab-btn manager-only hidden" data-tab="tabDSR">Daily DSR</button>
+      <button class="tab-btn manager-only hidden" data-tab="tabUdhari">Udhari</button>
+      <button class="tab-btn manager-only hidden" data-tab="tabVariance">Variance</button>
+    </div>
+
+    <!-- ============ TAB 1: SHIFT ENTRY ============ -->
+    <div id="tabShift" class="tab-panel">
+      <!-- Machine & Timing -->
+      <div class="card">
+        <div class="card-title">
+          <span>Shift & Machine Details</span>
+          <span id="rolloverBadge" class="rollover-tag hidden">+1 Day Rollover</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="machineId">Machine</label>
+            <select id="machineId">
+              <option value="335">Machine #335</option>
+              <option value="1415">Machine #1415</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="shiftType">Shift Type</label>
+            <select id="shiftType">
+              <option value="day">Day</option>
+              <option value="night">Night</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="shiftDate">Opening Date</label>
+            <input id="shiftDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="openTime">Open Time</label>
+            <input id="openTime" type="time" />
+          </div>
+          <div class="field">
+            <label for="closeTime">Close Time</label>
+            <input id="closeTime" type="time" />
+          </div>
+        </div>
+        <div id="datePreview" class="hint"></div>
+      </div>
+
+      <!-- Rates & Testing -->
+      <div class="card">
+        <div class="card-title">Fuel Rates & Testing</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="petrolRate">Petrol Rate (₹/L)</label>
+            <input id="petrolRate" type="number" step="0.01" inputmode="decimal" placeholder="104.50" />
+          </div>
+          <div class="field">
+            <label for="dieselRate">Diesel Rate (₹/L)</label>
+            <input id="dieselRate" type="number" step="0.01" inputmode="decimal" placeholder="91.00" />
+          </div>
+          <div class="field">
+            <label for="petrolTest">Petrol Testing (L)</label>
+            <input id="petrolTest" type="number" step="0.01" inputmode="decimal" value="0" />
+          </div>
+          <div class="field">
+            <label for="dieselTest">Diesel Testing (L)</label>
+            <input id="dieselTest" type="number" step="0.01" inputmode="decimal" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Meter Readings -->
+      <div class="card">
+        <div class="card-title">
+          <span>Meter Readings</span>
+          <span id="lastReadingHint" class="hint" style="margin:0;"></span>
+        </div>
+        <div class="nozzle-row" style="font-size:11px;color:var(--muted);font-weight:600;">
+          <div>Nozzle</div><div>Opening</div><div>Closing</div><div style="text-align:right;">Diff (L)</div>
+        </div>
+        <div class="nozzle-row">
+          <div class="nozzle-label nz-p">A1 (P)</div>
+          <input id="a1Open" type="number" step="0.01" inputmode="decimal" />
+          <input id="a1Close" type="number" step="0.01" inputmode="decimal" />
+          <div id="a1Diff" class="nz-diff">0.00</div>
+        </div>
+        <div class="nozzle-row">
+          <div class="nozzle-label nz-p">B1 (P)</div>
+          <input id="b1Open" type="number" step="0.01" inputmode="decimal" />
+          <input id="b1Close" type="number" step="0.01" inputmode="decimal" />
+          <div id="b1Diff" class="nz-diff">0.00</div>
+        </div>
+        <div class="nozzle-row">
+          <div class="nozzle-label nz-d">A2 (D)</div>
+          <input id="a2Open" type="number" step="0.01" inputmode="decimal" />
+          <input id="a2Close" type="number" step="0.01" inputmode="decimal" />
+          <div id="a2Diff" class="nz-diff">0.00</div>
+        </div>
+        <div class="nozzle-row">
+          <div class="nozzle-label nz-d">B2 (D)</div>
+          <input id="b2Open" type="number" step="0.01" inputmode="decimal" />
+          <input id="b2Close" type="number" step="0.01" inputmode="decimal" />
+          <div id="b2Diff" class="nz-diff">0.00</div>
+        </div>
+      </div>
+
+      <!-- Oil Pouches -->
+      <div class="card">
+        <div class="card-title">Oil Pouches</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="petrolPouchQty">Petrol Pouch (₹10)</label>
+            <input id="petrolPouchQty" type="number" step="1" min="0" inputmode="numeric" value="0" />
+          </div>
+          <div class="field">
+            <label for="dieselPouchQty">Diesel Pouch (₹35)</label>
+            <input id="dieselPouchQty" type="number" step="1" min="0" inputmode="numeric" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Oil Bottles (Starts empty — no pre-filled bug) -->
+      <div class="card">
+        <div class="card-title">Oil Bottles & Lubricants</div>
+        <div class="grid-2" style="grid-template-columns: 1fr 72px;">
+          <select id="oilSelect"><option value="">Loading products...</option></select>
+          <input id="oilQty" type="number" min="1" step="1" value="1" inputmode="numeric" />
+        </div>
+        <button id="addOilBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Oil Item</button>
+        <div id="oilList"></div>
+      </div>
+
+      <!-- Digital Payments & Deductions -->
+      <div class="card">
+        <div class="card-title">Digital & Deductions (₹)</div>
+        <div class="grid-2">
+          <div class="field"><label for="phonepeAmt">PhonePe</label><input id="phonepeAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+          <div class="field"><label for="cardAmt">Card POS</label><input id="cardAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+          <div class="field"><label for="entryAmt">Entry</label><input id="entryAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+          <div class="field"><label for="gharGadiAmt">Ghar Gadi</label><input id="gharGadiAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+          <div class="field"><label for="personalAmt">Personal</label><input id="personalAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+          <div class="field"><label for="cashSubmittedAmt">Cash Submitted (₹)</label><input id="cashSubmittedAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+        </div>
+      </div>
+
+      <!-- Udhari Given & Jama -->
+      <div class="card">
+        <div class="card-title">Udhari Given</div>
+        <datalist id="udhariSuggestions"></datalist>
+        <div class="grid-2" style="grid-template-columns: 1fr 100px;">
+          <input id="ugName" list="udhariSuggestions" placeholder="Customer name" />
+          <input id="ugAmt" type="number" step="0.01" inputmode="decimal" placeholder="₹ Amt" />
+        </div>
+        <button id="addUgBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Udhari Given</button>
+        <div id="ugList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Udhari Jama (Received)</div>
+        <div class="grid-2" style="grid-template-columns: 1fr 100px;">
+          <input id="ujName" list="udhariSuggestions" placeholder="Customer name" />
+          <input id="ujAmt" type="number" step="0.01" inputmode="decimal" placeholder="₹ Amt" />
+        </div>
+        <button id="addUjBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Udhari Jama</button>
+        <div id="ujList"></div>
+      </div>
+
+      <!-- Live Summary -->
+      <div class="summary">
+        <div class="sum-row"><span>Net Petrol</span><span id="sumPetrol">0.00 L (₹0.00)</span></div>
+        <div class="sum-row"><span>Net Diesel</span><span id="sumDiesel">0.00 L (₹0.00)</span></div>
+        <div class="sum-row"><span>Oil Pouches</span><span id="sumPouches">₹0.00</span></div>
+        <div class="sum-row"><span>Total Shift Sale</span><span id="sumShiftSale">₹0.00</span></div>
+        <div class="sum-row"><span>Oil Bottles (+)</span><span id="sumOilBottles">₹0.00</span></div>
+        <div class="sum-row"><span>Udhari Jama (+)</span><span id="sumUj">₹0.00</span></div>
+        <div class="sum-row"><span>Udhari Given (−)</span><span id="sumUg">₹0.00</span></div>
+        <div class="sum-row total"><span>Net Cash Due</span><span id="sumNetCash">₹0.00</span></div>
+        <div class="sum-row"><span>Cash Submitted</span><span id="sumCashSub">₹0.00</span></div>
+        <div id="sumStatus" class="status-pill st-ok">हिशोब बरोबर (Barobar) • ₹0.00</div>
+      </div>
+
+      <button id="submitShiftBtn" class="btn btn-primary">Save Shift to Database</button>
+      <button id="shareWaBtn" class="btn btn-wa">Open &amp; Send in WhatsApp</button>
+    </div>
+
+    <!-- ============ TAB 2: DAILY DSR ============ -->
+    <div id="tabDSR" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Daily Sales Record (Last 14 Days)</span>
+          <button id="refreshDSR" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th class="num">Shifts</th><th class="num">Petrol (L)</th>
+                <th class="num">Diesel (L)</th><th class="num">Oil (₹)</th>
+                <th class="num">PhonePe</th><th class="num">Cash Sub.</th><th class="num">Jasta/Kami</th>
+              </tr>
+            </thead>
+            <tbody id="dsrBody"><tr><td colspan="8">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TAB 3: UDHARI LEDGER ============ -->
+    <div id="tabUdhari" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Customer Udhari Ledger</span>
+          <button id="refreshUdhari" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th><th class="num">Given (₹)</th><th class="num">Jama (₹)</th><th class="num">Pending (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="udhariBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TAB 4: STAFF VARIANCE ============ -->
+    <div id="tabVariance" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Staff Variance (Jasta / Kami)</span>
+          <button id="refreshVar" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DSM</th><th>QR</th><th class="num">Shifts</th>
+                <th class="num">Kami</th><th class="num">Jasta</th><th class="num">Net</th>
+              </tr>
+            </thead>
+            <tbody id="varBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import {
+    USUAL_UDHARI, formatINR, getShiftDateTimeInfo, calculateShift
+  } from "./core/calc.js";
+  import { login, logout, getCurrentProfile } from "./services/auth.js";
+  import {
+    getOilProducts, getLastClosingReadings, submitShift,
+    getDailyDSR, getUdhariLedger, getStaffVariance
+  } from "./services/dataApi.js";
+
+  const $ = (id) => document.getElementById(id);
+
+  let currentProfile = null;
+  let oilProducts = [];
+  let oilEntries = [];
+  let udhariGiven = [];
+  let udhariJama = [];
+
+  // Default date = today
+  function setToday() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    $("shiftDate").value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function showMsg(text, isError = false) {
+    const el = $("appMsg");
+    el.textContent = text;
+    el.className = `msg ${isError ? "msg-err" : "msg-ok"}`;
+    el.classList.remove("hidden");
+    setTimeout(() => el.classList.add("hidden"), 5000);
+  }
+
+  // Populate Udhari suggestions
+  USUAL_UDHARI.forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    $("udhariSuggestions").appendChild(opt);
+  });
+
+  // ==================== AUTH BOOTSTRAP ====================
+  async function initApp() {
+    try {
+      currentProfile = await getCurrentProfile();
+    } catch {
+      currentProfile = null;
+    }
+
+    if (!currentProfile) {
+      $("loginScreen").classList.remove("hidden");
+      $("appScreen").classList.add("hidden");
+      return;
+    }
+
+    $("loginScreen").classList.add("hidden");
+    $("appScreen").classList.remove("hidden");
+    $("roleBadge").textContent = currentProfile.role.toUpperCase();
+    $("headerSub").textContent = `${currentProfile.full_name}${currentProfile.qr_code ? " • QR " + currentProfile.qr_code : ""}`;
+
+    const isManager = currentProfile.role === "admin" || currentProfile.role === "manager";
+    document.querySelectorAll(".manager-only").forEach(el => {
+      el.classList.toggle("hidden", !isManager);
+    });
+
+    setToday();
+    await loadProducts();
+    await loadLastReadings($("machineId").value);
+    recalc();
+  }
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("loginMsg").classList.add("hidden");
+    $("loginBtn").disabled = true;
+    try {
+      await login($("loginEmail").value.trim(), $("loginPass").value);
+      await initApp();
+    } catch (err) {
+      $("loginMsg").textContent = err.message || "Login failed.";
+      $("loginMsg").classList.remove("hidden");
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    await logout();
+    location.reload();
+  });
+
+  // ==================== TABS ====================
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      btn.classList.add("active");
+      const tabId = btn.dataset.tab;
+      $(tabId).classList.remove("hidden");
+
+      if (tabId === "tabDSR") loadDSR();
+      if (tabId === "tabUdhari") loadUdhari();
+      if (tabId === "tabVariance") loadVariance();
+    });
+  });
+
+  // ==================== LOAD DATA ====================
+  async function loadProducts() {
+    try {
+      oilProducts = await getOilProducts(currentProfile.role);
+      const sel = $("oilSelect");
+      sel.innerHTML = `<option value="">-- Select Oil Product --</option>`;
+      oilProducts.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.name} — ₹${p.our_price}`;
+        sel.appendChild(opt);
+      });
+    } catch (err) {
+      showMsg("Failed to load oil products: " + err.message, true);
+    }
+  }
+
+  async function loadLastReadings(machineId) {
+    $("lastReadingHint").textContent = "Fetching...";
+    try {
+      const res = await getLastClosingReadings(machineId);
+      if (!res) {
+        $("lastReadingHint").textContent = "No previous shift";
+        return;
+      }
+      const r = res.readings;
+      if (r.A1 !== undefined) $("a1Open").value = r.A1;
+      if (r.B1 !== undefined) $("b1Open").value = r.B1;
+      if (r.A2 !== undefined) $("a2Open").value = r.A2;
+      if (r.B2 !== undefined) $("b2Open").value = r.B2;
+      $("lastReadingHint").textContent = `Prev: ${res.lastShift.shift_date} (${res.lastShift.shift_type})`;
+      recalc();
+    } catch {
+      $("lastReadingHint").textContent = "";
+    }
+  }
+
+  $("machineId").addEventListener("change", (e) => loadLastReadings(e.target.value));
+
+  // ==================== DYNAMIC LISTS ====================
+  function renderList(elId, arr, labelFn, onRemove) {
+    const el = $(elId);
+    el.innerHTML = "";
+    arr.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "list-item";
+      row.innerHTML = `<span>${labelFn(item)}</span><button type="button">&times;</button>`;
+      row.querySelector("button").addEventListener("click", () => {
+        arr.splice(idx, 1);
+        onRemove();
+        recalc();
+      });
+      el.appendChild(row);
+    });
+  }
+
+  const renderOilList = () => renderList(
+    "oilList", oilEntries,
+    (o) => `${o.name} × ${o.qty} = <strong>₹${formatINR(o.qty * o.rate)}</strong>`,
+    renderOilList
+  );
+  const renderUgList = () => renderList(
+    "ugList", udhariGiven,
+    (u) => `${u.name} — <strong>₹${formatINR(u.amount)}</strong>`,
+    renderUgList
+  );
+  const renderUjList = () => renderList(
+    "ujList", udhariJama,
+    (u) => `${u.name} — <strong>₹${formatINR(u.amount)}</strong>`,
+    renderUjList
+  );
+
+  $("addOilBtn").addEventListener("click", () => {
+    const id = $("oilSelect").value;
+    const qty = Math.max(1, Math.floor(Number($("oilQty").value) || 0));
+    if (!id) return;
+    const prod = oilProducts.find(p => String(p.id) === String(id));
+    if (!prod) return;
+    oilEntries.push({
+      product_id: prod.id,
+      name: prod.name,
+      qty,
+      rate: Number(prod.our_price),
+      dealer_price: prod.dealer_price !== undefined ? Number(prod.dealer_price) : null
+    });
+    $("oilSelect").value = "";
+    $("oilQty").value = 1;
+    renderOilList();
+    recalc();
+  });
+
+  $("addUgBtn").addEventListener("click", () => {
+    const name = $("ugName").value.trim();
+    const amount = Number($("ugAmt").value) || 0;
+    if (!name || amount <= 0) return;
+    udhariGiven.push({ name, amount });
+    $("ugName").value = "";
+    $("ugAmt").value = "";
+    renderUgList();
+    recalc();
+  });
+
+  $("addUjBtn").addEventListener("click", () => {
+    const name = $("ujName").value.trim();
+    const amount = Number($("ujAmt").value) || 0;
+    if (!name || amount <= 0) return;
+    udhariJama.push({ name, amount });
+    $("ujName").value = "";
+    $("ujAmt").value = "";
+    renderUjList();
+    recalc();
+  });
+
+  // ==================== CALCULATION ====================
+  function getFormInput() {
+    return {
+      a1Open: $("a1Open").value, a1Close: $("a1Close").value,
+      b1Open: $("b1Open").value, b1Close: $("b1Close").value,
+      a2Open: $("a2Open").value, a2Close: $("a2Close").value,
+      b2Open: $("b2Open").value, b2Close: $("b2Close").value,
+      petrolRate: $("petrolRate").value, dieselRate: $("dieselRate").value,
+      petrolTest: $("petrolTest").value, dieselTest: $("dieselTest").value,
+      petrolPouchQty: $("petrolPouchQty").value, dieselPouchQty: $("dieselPouchQty").value,
+      oilEntries, udhariGiven, udhariJama,
+      phonepeAmt: $("phonepeAmt").value, cardAmt: $("cardAmt").value,
+      entryAmt: $("entryAmt").value, gharGadiAmt: $("gharGadiAmt").value,
+      personalAmt: $("personalAmt").value, cashSubmittedAmt: $("cashSubmittedAmt").value
+    };
+  }
+
+  function recalc() {
+    const dt = getShiftDateTimeInfo($("shiftDate").value, $("openTime").value, $("closeTime").value);
+    $("rolloverBadge").classList.toggle("hidden", !dt.isNextDay);
+    $("datePreview").textContent = dt.hasAnyTime
+      ? `Open: ${dt.openDisplay}  →  Close: ${dt.closeDisplay}`
+      : "";
+
+    const res = calculateShift(getFormInput());
+
+    [["a1", "a1Diff"], ["b1", "b1Diff"], ["a2", "a2Diff"], ["b2", "b2Diff"]].forEach(([k, id]) => {
+      const nz = res.nozzles[k];
+      const el = $(id);
+      el.textContent = nz.valid ? nz.diff.toFixed(2) : "ERR";
+      el.classList.toggle("nz-err", !nz.valid);
+    });
+
+    $("sumPetrol").textContent = `${res.netPetrol.toFixed(2)} L (₹${formatINR(res.petrolSale)})`;
+    $("sumDiesel").textContent = `${res.netDiesel.toFixed(2)} L (₹${formatINR(res.dieselSale)})`;
+    $("sumPouches").textContent = `₹${formatINR(res.oilPouchSale)}`;
+    $("sumShiftSale").textContent = `₹${formatINR(res.totalShiftSale)}`;
+    $("sumOilBottles").textContent = `₹${formatINR(res.oilBottleTotal)}`;
+    $("sumUj").textContent = `₹${formatINR(res.udhariJamaTotal)}`;
+    $("sumUg").textContent = `₹${formatINR(res.udhariGivenTotal)}`;
+    $("sumNetCash").textContent = `₹${formatINR(res.netCashDue)}`;
+    $("sumCashSub").textContent = `₹${formatINR(res.cashSubmitted)}`;
+
+    const st = $("sumStatus");
+    st.textContent = `${res.statusLabel} • ₹${formatINR(Math.abs(res.jastaKami))}`;
+    st.className = "status-pill " + (
+      res.jastaKami < -0.005 ? "st-kami" :
+      res.jastaKami > 0.005 ? "st-jasta" : "st-ok"
+    );
+    return { dt, res };
+  }
+
+  document.querySelectorAll("#tabShift input, #tabShift select").forEach(el => {
+    el.addEventListener("input", recalc);
+    el.addEventListener("change", recalc);
+  });
+
+  // ==================== SUBMIT SHIFT ====================
+  $("submitShiftBtn").addEventListener("click", async () => {
+    const { dt, res } = recalc();
+    const shiftDate = $("shiftDate").value;
+    const pRate = Number($("petrolRate").value) || 0;
+    const dRate = Number($("dieselRate").value) || 0;
+
+    if (!shiftDate || pRate <= 0 || dRate <= 0) {
+      return showMsg("Please enter Opening Date, Petrol Rate, and Diesel Rate.", true);
+    }
+    if (["a1", "b1", "a2", "b2"].some(k => !res.nozzles[k].valid)) {
+      return showMsg("Closing meter reading cannot be less than Opening reading.", true);
+    }
+
+    const openAt = $("openTime").value ? `${shiftDate}T${$("openTime").value}:00+05:30` : null;
+    let closeAt = null;
+    if ($("closeTime").value) {
+      let cDate = shiftDate;
+      if (dt.isNextDay) {
+        const d = new Date(shiftDate + "T00:00:00");
+        d.setDate(d.getDate() + 1);
+        cDate = d.toISOString().slice(0, 10);
+      }
+      closeAt = `${cDate}T${$("closeTime").value}:00+05:30`;
+    }
+
+    const shiftRow = {
+      shift_date: shiftDate,
+      opening_at: openAt,
+      closing_at: closeAt,
+      shift_type: $("shiftType").value,
+      machine_id: $("machineId").value,
+      dsm_id: currentProfile.id,
+      petrol_rate: pRate,
+      diesel_rate: dRate,
+      petrol_test_l: Number($("petrolTest").value) || 0,
+      diesel_test_l: Number($("dieselTest").value) || 0,
+      net_petrol_l: res.netPetrol,
+      net_diesel_l: res.netDiesel,
+      p_pouch_qty: Math.max(0, Math.floor(Number($("petrolPouchQty").value) || 0)),
+      d_pouch_qty: Math.max(0, Math.floor(Number($("dieselPouchQty").value) || 0)),
+      phonepe_amt: Number($("phonepeAmt").value) || 0,
+      card_amt: Number($("cardAmt").value) || 0,
+      entry_amt: Number($("entryAmt").value) || 0,
+      ghar_gadi_amt: Number($("gharGadiAmt").value) || 0,
+      personal_amt: Number($("personalAmt").value) || 0,
+      oil_bottle_total: res.oilBottleTotal,
+      udhari_given_total: res.udhariGivenTotal,
+      udhari_jama_total: res.udhariJamaTotal,
+      total_shift_sale: res.totalShiftSale,
+      net_cash_due: res.netCashDue,
+      cash_submitted: res.cashSubmitted,
+      jasta_kami: res.jastaKami
+    };
+
+    const meterRows = [
+      { nozzle_code: "A1", fuel_type: "petrol", opening_reading: Number($("a1Open").value) || 0, closing_reading: Number($("a1Close").value) || 0 },
+      { nozzle_code: "B1", fuel_type: "petrol", opening_reading: Number($("b1Open").value) || 0, closing_reading: Number($("b1Close").value) || 0 },
+      { nozzle_code: "A2", fuel_type: "diesel", opening_reading: Number($("a2Open").value) || 0, closing_reading: Number($("a2Close").value) || 0 },
+      { nozzle_code: "B2", fuel_type: "diesel", opening_reading: Number($("b2Open").value) || 0, closing_reading: Number($("b2Close").value) || 0 }
+    ];
+
+    const oilRows = oilEntries.map(o => ({
+      product_id: o.product_id,
+      product_name: o.name,
+      qty: o.qty,
+      unit_price: o.rate,
+      unit_dealer_price: o.dealer_price
+    }));
+
+    const udhariRows = [
+      ...udhariGiven.map(u => ({ customer_name: u.name, tx_type: "given", amount: u.amount, tx_date: shiftDate, created_by: currentProfile.id })),
+      ...udhariJama.map(u => ({ customer_name: u.name, tx_type: "jama", amount: u.amount, tx_date: shiftDate, created_by: currentProfile.id }))
+    ];
+
+    $("submitShiftBtn").disabled = true;
+    try {
+      const shiftId = await submitShift(shiftRow, meterRows, oilRows, udhariRows);
+      showMsg(`Shift #${shiftId} saved to database successfully.`);
+    } catch (err) {
+      showMsg("Save failed: " + err.message, true);
+    } finally {
+      $("submitShiftBtn").disabled = false;
+    }
+  });
+
+  // ==================== WHATSAPP SHARE ====================
+  $("shareWaBtn").addEventListener("click", () => {
+    const { dt, res } = recalc();
+    const lines = [
+      `*PARAG PETROLEUM — SHIFT SLIP*`,
+      `DSM: ${currentProfile.full_name} | Machine: #${$("machineId").value} (${$("shiftType").value.toUpperCase()})`,
+      `Date: ${dt.openDateStr || $("shiftDate").value}`,
+      dt.hasAnyTime ? `Time: ${dt.openDisplay} to ${dt.closeDisplay}${dt.isNextDay ? " (+1 Day)" : ""}` : "",
+      `----------------`,
+      `Petrol: ${res.netPetrol.toFixed(2)} L (₹${formatINR(res.petrolSale)})`,
+      `Diesel: ${res.netDiesel.toFixed(2)} L (₹${formatINR(res.dieselSale)})`,
+      `Oil Pouches: ₹${formatINR(res.oilPouchSale)}`,
+      `*Total Shift Sale: ₹${formatINR(res.totalShiftSale)}*`,
+      oilEntries.length ? `Oil Bottles: ₹${formatINR(res.oilBottleTotal)}` : "",
+      `PhonePe: ₹${formatINR($("phonepeAmt").value)} | Card: ₹${formatINR($("cardAmt").value)}`,
+      `Entry: ₹${formatINR($("entryAmt").value)} | Ghar Gadi: ₹${formatINR($("gharGadiAmt").value)}`,
+      udhariGiven.length ? `Udhari Given: ₹${formatINR(res.udhariGivenTotal)}` : "",
+      udhariJama.length ? `Udhari Jama: ₹${formatINR(res.udhariJamaTotal)}` : "",
+      `----------------`,
+      `*Net Cash Due: ₹${formatINR(res.netCashDue)}*`,
+      `Cash Submitted: ₹${formatINR(res.cashSubmitted)}`,
+      `${res.statusLabel}: ₹${formatINR(Math.abs(res.jastaKami))}`
+    ].filter(Boolean);
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  });
+
+  // ==================== MANAGER / ADMIN VIEWS ====================
+  async function loadDSR() {
+    $("dsrBody").innerHTML = `<tr><td colspan="8">Loading...</td></tr>`;
+    try {
+      const rows = await getDailyDSR(14);
+      if (!rows.length) {
+        $("dsrBody").innerHTML = `<tr><td colspan="8">No shifts recorded yet.</td></tr>`;
+        return;
+      }
+      $("dsrBody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.shift_date}</td>
+          <td class="num">${r.total_shifts}</td>
+          <td class="num">${Number(r.net_petrol_l).toFixed(2)}</td>
+          <td class="num">${Number(r.net_diesel_l).toFixed(2)}</td>
+          <td class="num">₹${formatINR(r.oil_bottle_total)}</td>
+          <td class="num">₹${formatINR(r.phonepe_total)}</td>
+          <td class="num">₹${formatINR(r.cash_submitted)}</td>
+          <td class="num" style="color:${r.net_jasta_kami < 0 ? "var(--red)" : "var(--green)"};font-weight:700;">₹${formatINR(r.net_jasta_kami)}</td>
+        </tr>`).join("");
+    } catch (err) {
+      $("dsrBody").innerHTML = `<tr><td colspan="8">${err.message}</td></tr>`;
+    }
+  }
+
+  async function loadUdhari() {
+    $("udhariBody").innerHTML = `<tr><td colspan="4">Loading...</td></tr>`;
+    try {
+      const rows = await getUdhariLedger();
+      if (!rows.length) {
+        $("udhariBody").innerHTML = `<tr><td colspan="4">No Udhari entries yet.</td></tr>`;
+        return;
+      }
+      $("udhariBody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.customer_name}</td>
+          <td class="num">₹${formatINR(r.total_given)}</td>
+          <td class="num">₹${formatINR(r.total_jama)}</td>
+          <td class="num" style="font-weight:700;color:${r.pending_balance > 0 ? "var(--red)" : "var(--green)"};">₹${formatINR(r.pending_balance)}</td>
+        </tr>`).join("");
+    } catch (err) {
+      $("udhariBody").innerHTML = `<tr><td colspan="4">${err.message}</td></tr>`;
+    }
+  }
+
+  async function loadVariance() {
+    $("varBody").innerHTML = `<tr><td colspan="6">Loading...</td></tr>`;
+    try {
+      const rows = await getStaffVariance();
+      if (!rows.length) {
+        $("varBody").innerHTML = `<tr><td colspan="6">No shift data yet.</td></tr>`;
+        return;
+      }
+      $("varBody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.dsm_name}</td>
+          <td>${r.qr_code || "-"}</td>
+          <td class="num">${r.shifts_count}</td>
+          <td class="num" style="color:var(--red);">₹${formatINR(r.total_kami)}</td>
+          <td class="num" style="color:var(--blue);">₹${formatINR(r.total_jasta)}</td>
+          <td class="num" style="font-weight:700;">₹${formatINR(r.cumulative_jasta_kami)}</td>
+        </tr>`).join("");
+    } catch (err) {
+      $("varBody").innerHTML = `<tr><td colspan="6">${err.message}</td></tr>`;
+    }
+  }
+
+  $("refreshDSR").addEventListener("click", loadDSR);
+  $("refreshUdhari").addEventListener("click", loadUdhari);
+  $("refreshVar").addEventListener("click", loadVariance);
+
+  // Register Service Worker (if present)
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  initApp();
+</script>
+</body>
+</html>
