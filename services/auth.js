@@ -28,5 +28,5 @@ export async function getCurrentProfile() {
     .single();
 
   if (error) throw error;
-  return profile;
+  return profile && profile.active ? profile : null;
 }

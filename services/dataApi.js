@@ -35,37 +35,95 @@ export async function getLastClosingReadings(machineId) {
 }
 
 export async function submitShift(shiftRow, meterRows, oilRows, udhariRows) {
-  const { data: shift, error: sErr } = await supabase
-    .from("shifts")
-    .insert(shiftRow)
-    .select("id")
-    .single();
-  if (sErr) throw sErr;
-
-  const shiftId = shift.id;
-
-  if (meterRows.length) {
-    const { error } = await supabase
-      .from("shift_meter_readings")
-      .insert(meterRows.map(m => ({ ...m, shift_id: shiftId })));
-    if (error) throw error;
-  }
-
-  if (oilRows.length) {
-    const { error } = await supabase
-      .from("oil_sales")
-      .insert(oilRows.map(o => ({ ...o, shift_id: shiftId })));
-    if (error) throw error;
-  }
-
-  if (udhariRows.length) {
-    const { error } = await supabase
-      .from("udhari_transactions")
-      .insert(udhariRows.map(u => ({ ...u, shift_id: shiftId })));
-    if (error) throw error;
-  }
-
+  const { data: shiftId, error } = await supabase.rpc("submit_shift_atomic", {
+    p_shift: shiftRow,
+    p_meter_readings: meterRows,
+    p_oil_sales: oilRows,
+    p_udhari_transactions: udhariRows,
+    p_staff_member_id: shiftRow.staff_member_id,
+    p_device_id: shiftRow.submitted_device_id
+  });
+  if (error) throw error;
+  if (!shiftId) throw new Error("The shift was not created.");
   return shiftId;
+}
+
+export async function getStaffMembers() {
+  const { data, error } = await supabase
+    .from("staff_members")
+    .select("id, full_name, qr_code")
+    .eq("active", true)
+    .order("full_name");
+  if (error) throw error;
+  return data || [];
+}
+
+export async function ensureStaffDevice(deviceId, deviceLabel = "") {
+  const { data, error } = await supabase.rpc("ensure_staff_device", {
+    p_device_id: deviceId,
+    p_device_label: deviceLabel
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function getStaffDevices() {
+  const { data, error } = await supabase
+    .from("staff_devices")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function setStaffDeviceStatus(deviceId, active) {
+  const { error } = await supabase.rpc("set_staff_device_status", {
+    p_device_id: deviceId,
+    p_active: active
+  });
+  if (error) throw error;
+  if (active) await verifyStaffDevice(deviceId);
+}
+
+export async function verifyStaffDevice(deviceId) {
+  const { error } = await supabase.rpc("verify_staff_device", {
+    p_device_id: deviceId
+  });
+  if (error) throw error;
+}
+
+export async function getDeviceEntries(deviceId) {
+  const { data, error } = await supabase
+    .from("shifts")
+    .select("id, shift_date, shift_type, machine_id, staff_member_name, staff_member_qr_code, submitted_at, device_verified")
+    .eq("submitted_device_id", deviceId)
+    .order("submitted_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function saveStaffMember(id, fullName, qrCode) {
+  const { error } = await supabase.rpc("save_staff_member", {
+    p_id: id || null,
+    p_full_name: fullName,
+    p_qr_code: qrCode
+  });
+  if (error) throw error;
+}
+
+export async function getAdminStock() {
+  const { data, error } = await supabase.rpc("get_admin_stock");
+  if (error) throw error;
+  return data || [];
+}
+
+export async function addStock(category, itemName, quantity) {
+  const { error } = await supabase.rpc("add_inventory_stock", {
+    p_category: category,
+    p_item_name: itemName || null,
+    p_quantity: quantity
+  });
+  if (error) throw error;
 }
 
 export async function getDailyDSR(limitDays = 14) {
@@ -79,10 +137,20 @@ export async function getDailyDSR(limitDays = 14) {
 
 export async function getUdhariLedger() {
   const { data, error } = await supabase
-    .from("view_udhari_ledger")
+    .from("view_udhari_ledger_v2")
     .select("*");
   if (error) throw error;
   return data;
+}
+
+export async function getUdhariTransactions() {
+  const { data, error } = await supabase
+    .from("udhari_transactions")
+    .select("id, customer_name, tx_type, amount, tx_date, via_staff_member_name, via_staff_member_qr_code")
+    .order("tx_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
 }
 
 export async function getStaffVariance() {

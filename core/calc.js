@@ -31,6 +31,16 @@ export const USUAL_UDHARI = [
     const mm = String(dt.getMonth() + 1).padStart(2, "0");
     return `${dd}-${mm}-${dt.getFullYear()}`;
   }
+
+  export function addDaysToISODate(isoStr, days) {
+    if (!isoStr) return "";
+    const [y, m, d] = isoStr.split("-").map(Number);
+    if (!y || !m || !d) return "";
+    const dt = new Date(y, m - 1, d + days);
+    const dd = String(dt.getDate()).padStart(2, "0");
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    return `${dt.getFullYear()}-${mm}-${dd}`;
+  }
   
   export function getShiftDateTimeInfo(dateISO, openTime, closeTime) {
     const openDateStr = dateISO ? dateISO.split("-").reverse().join("-") : "";
@@ -59,9 +69,12 @@ export const USUAL_UDHARI = [
   }
   
   export function calcNozzleDiff(opening, closing) {
-    const o = parseFloat(opening);
-    const c = parseFloat(closing);
-    if (isNaN(o) || isNaN(c)) return { valid: true, diff: 0 };
+    const openingText = String(opening ?? "").trim();
+    const closingText = String(closing ?? "").trim();
+    if (!openingText || !closingText) return { valid: false, diff: 0 };
+    const o = Number(openingText);
+    const c = Number(closingText);
+    if (!Number.isFinite(o) || !Number.isFinite(c)) return { valid: false, diff: 0 };
     if (c < o) return { valid: false, diff: 0 };
     return { valid: true, diff: round2(c - o) };
   }

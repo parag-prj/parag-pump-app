@@ -12,28 +12,30 @@
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
       --primary: #ea580c;
       --primary-dark: #c2410c;
       --dark: #0f172a;
       --green: #16a34a;
       --red: #dc2626;
       --blue: #2563eb;
+      --qr-bg: #f3e8ff;
+      --qr-text: #7e22ce;
       --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 44px;
       font-size: 14px;
     }
     .hidden { display: none !important; }
 
     /* Header */
     header {
-      background: var(--dark);
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #fff;
       padding: 12px 16px;
       display: flex;
@@ -42,15 +44,16 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
     header h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
     header .sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .user-bar { display: flex; align-items: center; gap: 8px; }
+    .user-bar { display: flex; align-items: center; gap: 6px; }
     .badge {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 99px;
       background: var(--primary);
       color: #fff;
@@ -62,11 +65,12 @@
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
 
     /* Container */
-    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 520px; margin: 0 auto; padding: 12px; }
 
     /* Login Card */
     .login-wrap {
@@ -83,31 +87,29 @@
       max-width: 380px;
       padding: 28px 22px;
       border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
     .login-card h2 { font-size: 20px; margin-bottom: 4px; color: var(--dark); }
     .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
 
-    /* Tabs */
+    /* 4-Column Tabs (fits mobile without overflow) */
     .tabs {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 5px;
       margin-bottom: 12px;
-      overflow-x: auto;
-      padding-bottom: 2px;
     }
     .tab-btn {
-      flex: 1;
-      min-width: 90px;
-      padding: 10px 8px;
+      padding: 9px 4px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 12px;
+      font-weight: 700;
+      font-size: 11.5px;
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
     }
     .tab-btn.active {
       background: var(--dark);
@@ -118,45 +120,50 @@
     /* Cards & Forms */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
     .card-title {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       color: var(--dark);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .field { margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
     .field label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     input, select {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #cbd5e1;
+      padding: 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
       background: #fff;
       color: var(--text);
     }
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(234,88,12,0.15);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
     }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
     .rollover-tag {
       font-size: 11px;
       font-weight: 700;
@@ -166,106 +173,182 @@
       border-radius: 99px;
     }
 
-    /* Nozzle Rows */
-    .nozzle-row {
+    /* 24h HH:MM Dropdowns */
+    .time-select-group {
       display: grid;
-      grid-template-columns: 56px 1fr 1fr 68px;
-      gap: 6px;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 4px;
       align-items: center;
-      margin-bottom: 6px;
     }
-    .nozzle-label {
-      font-weight: 700;
-      font-size: 12px;
-      padding: 6px 4px;
-      border-radius: 6px;
-      text-align: center;
-    }
-    .nz-p { background: #dcfce7; color: #166534; }
-    .nz-d { background: #dbeafe; color: #1e40af; }
-    .nz-diff {
-      text-align: right;
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--dark);
-    }
-    .nz-err { color: var(--red); }
+    .time-select-group select { padding: 10px 4px; text-align: center; font-size: 13.5px; }
+    .time-colon { font-weight: 800; color: var(--muted); font-size: 15px; }
 
-    /* Dynamic Lists */
-    .list-item {
+    /* Badges */
+    .qr-badge {
+      display: inline-block;
+      background: var(--qr-bg);
+      color: var(--qr-text);
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+    .badge-petrol { background: #dcfce7; color: var(--green); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .badge-diesel { background: #dbeafe; color: var(--blue); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .badge-oil { background: #fef3c7; color: #b45309; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+
+    /* Nozzle Cards */
+    .nozzle-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .nozzle-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .liters-tag { color: var(--primary-dark); font-weight: 700; }
+    .nz-err { color: var(--red) !important; }
+    .error-text { color: var(--red); font-size: 12px; font-weight: 700; margin-top: 6px; display: none; }
+
+    /* Dynamic Row Cards */
+    .btn-add-oil, .btn-add-udhari, .btn-add-jama {
+      color: #fff;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-add-oil { background: #1d4ed8; }
+    .btn-add-udhari { background: #dc2626; }
+    .btn-add-jama { background: #15803d; }
+
+    .btn-del-row {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .oil-row { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .oil-row-bottom { display: grid; grid-template-columns: 0.8fr 1.2fr auto; gap: 8px; align-items: center; margin-top: 8px; }
+    .udhari-row { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .jama-row { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .row-top { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; align-items: center; }
+    .custom-name-input { margin-top: 8px; display: none; }
+    .card-subtotal {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
       margin-top: 6px;
       font-size: 13px;
-    }
-    .list-item button {
-      background: none;
-      border: none;
-      color: var(--red);
       font-weight: 700;
-      cursor: pointer;
-      padding: 2px 6px;
-      font-size: 15px;
     }
 
-    /* Summary Box */
-    .summary {
+    /* Slips */
+    .memo-box { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px; padding: 14px; margin-top: 14px; }
+    .udhari-slip-box { background: #fef2f2; border: 2px solid #dc2626; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .jama-slip-box { background: #f0fdf4; border: 2px solid #15803d; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .oil-slip-box { background: #eff6ff; border: 2px solid #1d4ed8; border-radius: 12px; padding: 14px; margin-top: 12px; }
+
+    .memo-header { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px; }
+    .memo-header h2 { margin: 0; font-size: 15.5px; letter-spacing: 0.4px; }
+    .memo-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-top: 4px; color: #334155; }
+
+    .slip-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 12px; background: #fff; border-radius: 6px; overflow: hidden; }
+    .slip-table th { background: #1e293b; color: #fff; padding: 6px; text-align: right; font-weight: 600; }
+    .slip-table th:first-child, .slip-table td:first-child { text-align: left; font-weight: 700; }
+    .slip-table td { padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; }
+    .slip-table.udhari th { background: #991b1b; }
+    .slip-table.jama th { background: #166534; }
+    .slip-table.oil th { background: #1e40af; }
+    .slip-table.udhari th:nth-child(2), .slip-table.udhari td:nth-child(2),
+    .slip-table.jama th:nth-child(2), .slip-table.jama td:nth-child(2),
+    .slip-table.oil th:nth-child(2), .slip-table.oil td:nth-child(2) { text-align: left; }
+
+    .memo-line { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13.5px; }
+    .memo-total {
+      border-top: 2px solid #0f172a;
+      border-bottom: 2px solid #0f172a;
+      padding: 8px 0;
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .memo-cash {
       background: #0f172a;
       color: #fff;
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .sum-row {
+      padding: 12px 14px;
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
-      padding: 4px 0;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .sum-row.total {
-      border-top: 1px solid #334155;
-      margin-top: 6px;
-      padding-top: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .status-pill {
+      align-items: center;
       margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 14px;
     }
-    .st-ok { background: #14532d; color: #bbf7d0; }
-    .st-kami { background: #7f1d1d; color: #fecaca; }
-    .st-jasta { background: #1e3a8a; color: #bfdbfe; }
+    .memo-cash span:first-child { font-size: 12.5px; font-weight: 600; text-transform: uppercase; }
+    .memo-cash span:last-child { font-size: 20px; font-weight: 800; }
+    .memo-submitted {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .status-box {
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+    .status-kami { background: #fee2e2; border: 2px solid #dc2626; color: #dc2626; }
+    .status-jasta { background: #dcfce7; border: 2px solid #16a34a; color: #15803d; }
+    .status-barobar { background: #e2e8f0; border: 2px solid #64748b; color: #334155; }
 
     /* Buttons */
     .btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; margin-top: 12px; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-wa { background: #16a34a; color: #fff; margin-top: 8px; }
+    .btn-copy { background: #16a34a; color: #fff; margin-top: 8px; }
+    .btn-wa { background: #15803d; color: #fff; margin-top: 8px; }
+    .btn-clear { background: #475569; color: #fff; margin-top: 8px; }
     .btn-outline {
       background: #fff;
       color: var(--dark);
-      border: 1px solid #cbd5e1;
-      padding: 9px 12px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
@@ -273,17 +356,36 @@
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .copy-fallback-box {
+      display: none;
+      background: #fff;
+      border: 2px solid #16a34a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .copy-fallback-box textarea {
+      width: 100%;
+      height: 170px;
+      font-size: 12px;
+      font-family: monospace;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
     /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td {
+    table.report-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.report-table th, table.report-table td {
       padding: 8px 6px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       white-space: nowrap;
     }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
-    td.num, th.num { text-align: right; }
+    table.report-table th { background: #f8fafc; font-weight: 700; color: var(--muted); }
+    table.report-table td.num, table.report-table th.num { text-align: right; }
 
     /* Toast */
     .msg {
@@ -314,7 +416,7 @@
         <label for="loginPass">Password</label>
         <input id="loginPass" type="password" required placeholder="••••••••" autocomplete="current-password" />
       </div>
-      <button id="loginBtn" type="submit" class="btn btn-primary" style="margin-top:8px;">Sign In</button>
+      <button id="loginBtn" type="submit" class="btn btn-primary">Sign In</button>
     </form>
   </div>
 </div>
@@ -328,7 +430,7 @@
     </div>
     <div class="user-bar">
       <span id="roleBadge" class="badge">STAFF</span>
-      <button id="logoutBtn" class="btn-sm">Logout</button>
+      <button id="logoutBtn" class="btn-sm" type="button">Logout</button>
     </div>
   </header>
 
@@ -337,23 +439,31 @@
 
     <!-- Role-Based Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tabShift">Shift Entry</button>
-      <button class="tab-btn manager-only hidden" data-tab="tabDSR">Daily DSR</button>
-      <button class="tab-btn manager-only hidden" data-tab="tabUdhari">Udhari</button>
-      <button class="tab-btn manager-only hidden" data-tab="tabVariance">Variance</button>
+      <button class="tab-btn active" data-tab="tabShift" type="button">Shift Entry</button>
+      <button class="tab-btn manager-only hidden" data-tab="tabDSR" type="button">Daily DSR</button>
+      <button class="tab-btn" data-tab="tabUdhari" type="button">Udhari</button>
+      <button class="tab-btn manager-only hidden" data-tab="tabVariance" type="button">Variance</button>
+      <button class="tab-btn admin-only hidden" data-tab="tabDevices" type="button">Devices</button>
+      <button class="tab-btn admin-only hidden" data-tab="tabAdminOps" type="button">Admin Ops</button>
     </div>
 
-    <!-- ============ TAB 1: SHIFT ENTRY ============ -->
+    <!-- ============ TAB 1: SHIFT ENTRY (v20 Card Layout) ============ -->
     <div id="tabShift" class="tab-panel">
-      <!-- Machine & Timing -->
+      <!-- 1. Shift & Machine Details -->
       <div class="card">
         <div class="card-title">
-          <span>Shift & Machine Details</span>
-          <span id="rolloverBadge" class="rollover-tag hidden">+1 Day Rollover</span>
+          <span>1. Shift &amp; Machine Details</span>
+          <span id="rolloverBadge" class="rollover-tag hidden">+1 Day</span>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="machineId">Machine</label>
+            <label for="staffMemberSelect">Shift Person (QR)</label>
+            <select id="staffMemberSelect">
+              <option value="">-- Select Staff Person --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="machineId">Machine No.</label>
             <select id="machineId">
               <option value="335">Machine #335</option>
               <option value="1415">Machine #1415</option>
@@ -362,39 +472,49 @@
           <div class="field">
             <label for="shiftType">Shift Type</label>
             <select id="shiftType">
-              <option value="day">Day</option>
+              <option value="day">Day (Morning)</option>
               <option value="night">Night</option>
             </select>
           </div>
         </div>
-        <div class="grid-3">
+        <div id="deviceStatus" class="hint">Device status: checking...</div>
+        <div class="field">
+          <label for="shiftDate">Opening Date</label>
+          <input id="shiftDate" type="date" />
+        </div>
+        <div class="grid-2">
           <div class="field">
-            <label for="shiftDate">Opening Date</label>
-            <input id="shiftDate" type="date" />
+            <label>Opening Time (24h)</label>
+            <div class="time-select-group">
+              <select id="openHour"></select>
+              <span class="time-colon">:</span>
+              <select id="openMin"></select>
+            </div>
           </div>
           <div class="field">
-            <label for="openTime">Open Time</label>
-            <input id="openTime" type="time" />
-          </div>
-          <div class="field">
-            <label for="closeTime">Close Time</label>
-            <input id="closeTime" type="time" />
+            <label>Closing Time (24h)</label>
+            <div class="time-select-group">
+              <select id="closeHour"></select>
+              <span class="time-colon">:</span>
+              <select id="closeMin"></select>
+            </div>
           </div>
         </div>
         <div id="datePreview" class="hint"></div>
+        <div id="lastReadingHint" class="hint"></div>
       </div>
 
-      <!-- Rates & Testing -->
+      <!-- 2. Fuel Rates & Testing -->
       <div class="card">
-        <div class="card-title">Fuel Rates & Testing</div>
+        <div class="card-title">2. Today's Rate &amp; Testing (₹ / L)</div>
         <div class="grid-2">
           <div class="field">
-            <label for="petrolRate">Petrol Rate (₹/L)</label>
-            <input id="petrolRate" type="number" step="0.01" inputmode="decimal" placeholder="104.50" />
+            <label for="petrolRate">Petrol Rate (₹)</label>
+            <input id="petrolRate" type="number" step="0.01" inputmode="decimal" value="113.12" />
           </div>
           <div class="field">
-            <label for="dieselRate">Diesel Rate (₹/L)</label>
-            <input id="dieselRate" type="number" step="0.01" inputmode="decimal" placeholder="91.00" />
+            <label for="dieselRate">Diesel Rate (₹)</label>
+            <input id="dieselRate" type="number" step="0.01" inputmode="decimal" value="99.76" />
           </div>
           <div class="field">
             <label for="petrolTest">Petrol Testing (L)</label>
@@ -407,118 +527,258 @@
         </div>
       </div>
 
-      <!-- Meter Readings -->
+      <!-- 3. Petrol Readings -->
       <div class="card">
         <div class="card-title">
-          <span>Meter Readings</span>
-          <span id="lastReadingHint" class="hint" style="margin:0;"></span>
+          <span>3. Petrol Readings (Noz 1 &amp; 3)</span>
+          <span class="badge-petrol">PETROL</span>
         </div>
-        <div class="nozzle-row" style="font-size:11px;color:var(--muted);font-weight:600;">
-          <div>Nozzle</div><div>Opening</div><div>Closing</div><div style="text-align:right;">Diff (L)</div>
+        <div class="nozzle-box">
+          <div class="nozzle-header">
+            <label><input type="checkbox" id="a1Enabled" checked /> A1 (Nozzle 1)</label>
+            <span class="liters-tag" id="a1Liters">0.00 L</span>
+          </div>
+          <div class="grid-2">
+            <div><label for="a1Open">Opening</label><input id="a1Open" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div><label for="a1Close">Closing</label><input id="a1Close" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+          </div>
+          <div class="error-text" id="a1Err">Closing reading cannot be less than Opening!</div>
         </div>
-        <div class="nozzle-row">
-          <div class="nozzle-label nz-p">A1 (P)</div>
-          <input id="a1Open" type="number" step="0.01" inputmode="decimal" />
-          <input id="a1Close" type="number" step="0.01" inputmode="decimal" />
-          <div id="a1Diff" class="nz-diff">0.00</div>
+        <div class="nozzle-box">
+          <div class="nozzle-header">
+            <label><input type="checkbox" id="b1Enabled" checked /> B1 (Nozzle 3)</label>
+            <span class="liters-tag" id="b1Liters">0.00 L</span>
+          </div>
+          <div class="grid-2">
+            <div><label for="b1Open">Opening</label><input id="b1Open" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div><label for="b1Close">Closing</label><input id="b1Close" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+          </div>
+          <div class="error-text" id="b1Err">Closing reading cannot be less than Opening!</div>
         </div>
-        <div class="nozzle-row">
-          <div class="nozzle-label nz-p">B1 (P)</div>
-          <input id="b1Open" type="number" step="0.01" inputmode="decimal" />
-          <input id="b1Close" type="number" step="0.01" inputmode="decimal" />
-          <div id="b1Diff" class="nz-diff">0.00</div>
-        </div>
-        <div class="nozzle-row">
-          <div class="nozzle-label nz-d">A2 (D)</div>
-          <input id="a2Open" type="number" step="0.01" inputmode="decimal" />
-          <input id="a2Close" type="number" step="0.01" inputmode="decimal" />
-          <div id="a2Diff" class="nz-diff">0.00</div>
-        </div>
-        <div class="nozzle-row">
-          <div class="nozzle-label nz-d">B2 (D)</div>
-          <input id="b2Open" type="number" step="0.01" inputmode="decimal" />
-          <input id="b2Close" type="number" step="0.01" inputmode="decimal" />
-          <div id="b2Diff" class="nz-diff">0.00</div>
+        <div class="field">
+          <label for="netPetrolVol">Net Petrol Sold</label>
+          <input id="netPetrolVol" type="text" readonly value="0.00 L" style="background:#f1f5f9;color:var(--green);" />
         </div>
       </div>
 
-      <!-- Oil Pouches -->
+      <!-- 4. Diesel Readings -->
       <div class="card">
-        <div class="card-title">Oil Pouches</div>
+        <div class="card-title">
+          <span>4. Diesel Readings (Noz 2 &amp; 4)</span>
+          <span class="badge-diesel">DIESEL</span>
+        </div>
+        <div class="nozzle-box">
+          <div class="nozzle-header">
+            <label><input type="checkbox" id="a2Enabled" checked /> A2 (Nozzle 2)</label>
+            <span class="liters-tag" id="a2Liters">0.00 L</span>
+          </div>
+          <div class="grid-2">
+            <div><label for="a2Open">Opening</label><input id="a2Open" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div><label for="a2Close">Closing</label><input id="a2Close" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+          </div>
+          <div class="error-text" id="a2Err">Closing reading cannot be less than Opening!</div>
+        </div>
+        <div class="nozzle-box">
+          <div class="nozzle-header">
+            <label><input type="checkbox" id="b2Enabled" checked /> B2 (Nozzle 4)</label>
+            <span class="liters-tag" id="b2Liters">0.00 L</span>
+          </div>
+          <div class="grid-2">
+            <div><label for="b2Open">Opening</label><input id="b2Open" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+            <div><label for="b2Close">Closing</label><input id="b2Close" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+          </div>
+          <div class="error-text" id="b2Err">Closing reading cannot be less than Opening!</div>
+        </div>
+        <div class="field">
+          <label for="netDieselVol">Net Diesel Sold</label>
+          <input id="netDieselVol" type="text" readonly value="0.00 L" style="background:#f1f5f9;color:var(--blue);" />
+        </div>
+      </div>
+
+      <!-- 5. Oil Pouch Sale -->
+      <div class="card">
+        <div class="card-title"><span>5. Oil Pouch Sale</span><span class="badge-oil">OIL POUCH</span></div>
         <div class="grid-2">
           <div class="field">
-            <label for="petrolPouchQty">Petrol Pouch (₹10)</label>
+            <label for="petrolPouchQty">Petrol Pouch (₹10 each)</label>
             <input id="petrolPouchQty" type="number" step="1" min="0" inputmode="numeric" value="0" />
           </div>
           <div class="field">
-            <label for="dieselPouchQty">Diesel Pouch (₹35)</label>
+            <label for="dieselPouchQty">Diesel Pouch (₹35 each)</label>
             <input id="dieselPouchQty" type="number" step="1" min="0" inputmode="numeric" value="0" />
           </div>
         </div>
       </div>
 
-      <!-- Oil Bottles (Starts empty — no pre-filled bug) -->
+      <!-- 6. Oil Bottle Sale -->
       <div class="card">
-        <div class="card-title">Oil Bottles & Lubricants</div>
-        <div class="grid-2" style="grid-template-columns: 1fr 72px;">
-          <select id="oilSelect"><option value="">Loading products...</option></select>
-          <input id="oilQty" type="number" min="1" step="1" value="1" inputmode="numeric" />
+        <div class="card-title">
+          <span>6. Oil Bottle Sale (ऑईल बॉटल)</span>
+          <button id="addOilBtn" type="button" class="btn-add-oil">+ Add Bottle</button>
         </div>
-        <button id="addOilBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Oil Item</button>
         <div id="oilList"></div>
-      </div>
-
-      <!-- Digital Payments & Deductions -->
-      <div class="card">
-        <div class="card-title">Digital & Deductions (₹)</div>
-        <div class="grid-2">
-          <div class="field"><label for="phonepeAmt">PhonePe</label><input id="phonepeAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
-          <div class="field"><label for="cardAmt">Card POS</label><input id="cardAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
-          <div class="field"><label for="entryAmt">Entry</label><input id="entryAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
-          <div class="field"><label for="gharGadiAmt">Ghar Gadi</label><input id="gharGadiAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
-          <div class="field"><label for="personalAmt">Personal</label><input id="personalAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
-          <div class="field"><label for="cashSubmittedAmt">Cash Submitted (₹)</label><input id="cashSubmittedAmt" type="number" step="0.01" inputmode="decimal" value="0" /></div>
+        <div class="card-subtotal">
+          <span style="color:var(--muted);">Total Oil Bottle:</span>
+          <span style="color:#1d4ed8;" id="oilCardTotal">₹ 0.00</span>
         </div>
       </div>
 
-      <!-- Udhari Given & Jama -->
+      <!-- 7. Udhari Given -->
       <div class="card">
-        <div class="card-title">Udhari Given</div>
+        <div class="card-title">
+          <span>7. Udhari Given (नवीन उधारी)</span>
+          <button id="addUgBtn" type="button" class="btn-add-udhari">+ Add Udhari</button>
+        </div>
         <datalist id="udhariSuggestions"></datalist>
-        <div class="grid-2" style="grid-template-columns: 1fr 100px;">
-          <input id="ugName" list="udhariSuggestions" placeholder="Customer name" />
-          <input id="ugAmt" type="number" step="0.01" inputmode="decimal" placeholder="₹ Amt" />
-        </div>
-        <button id="addUgBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Udhari Given</button>
         <div id="ugList"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Udhari Jama (Received)</div>
-        <div class="grid-2" style="grid-template-columns: 1fr 100px;">
-          <input id="ujName" list="udhariSuggestions" placeholder="Customer name" />
-          <input id="ujAmt" type="number" step="0.01" inputmode="decimal" placeholder="₹ Amt" />
+        <div class="card-subtotal">
+          <span style="color:var(--muted);">Total Udhari Given:</span>
+          <span style="color:var(--red);" id="udhariCardTotal">₹ 0.00</span>
         </div>
-        <button id="addUjBtn" type="button" class="btn-outline" style="width:100%;margin-top:8px;">+ Add Udhari Jama</button>
+      </div>
+
+      <!-- 8. Udhari Jama -->
+      <div class="card">
+        <div class="card-title">
+          <span>8. Udhari Jama (उधारी जमा +)</span>
+          <button id="addUjBtn" type="button" class="btn-add-jama">+ Add Jama</button>
+        </div>
         <div id="ujList"></div>
+        <div class="card-subtotal">
+          <span style="color:var(--muted);">Total Udhari Jama:</span>
+          <span style="color:#15803d;" id="udhariJamaCardTotal">₹ 0.00</span>
+        </div>
       </div>
 
-      <!-- Live Summary -->
-      <div class="summary">
-        <div class="sum-row"><span>Net Petrol</span><span id="sumPetrol">0.00 L (₹0.00)</span></div>
-        <div class="sum-row"><span>Net Diesel</span><span id="sumDiesel">0.00 L (₹0.00)</span></div>
-        <div class="sum-row"><span>Oil Pouches</span><span id="sumPouches">₹0.00</span></div>
-        <div class="sum-row"><span>Total Shift Sale</span><span id="sumShiftSale">₹0.00</span></div>
-        <div class="sum-row"><span>Oil Bottles (+)</span><span id="sumOilBottles">₹0.00</span></div>
-        <div class="sum-row"><span>Udhari Jama (+)</span><span id="sumUj">₹0.00</span></div>
-        <div class="sum-row"><span>Udhari Given (−)</span><span id="sumUg">₹0.00</span></div>
-        <div class="sum-row total"><span>Net Cash Due</span><span id="sumNetCash">₹0.00</span></div>
-        <div class="sum-row"><span>Cash Submitted</span><span id="sumCashSub">₹0.00</span></div>
-        <div id="sumStatus" class="status-pill st-ok">हिशोब बरोबर (Barobar) • ₹0.00</div>
+      <!-- 9. Payments & Cash Handover -->
+      <div class="card">
+        <div class="card-title">9. Payments &amp; Cash Handover</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="qrSelect">PhonePe QR</label>
+            <select id="qrSelect" aria-label="PhonePe QR code">
+              <option value="663 A">663 A (Ujwal)</option>
+              <option value="190 B">190 B (Vedant)</option>
+              <option value="243 B">243 B (Ram)</option>
+              <option value="798 A">798 A (Juber)</option>
+              <option value="295 A">295 A (Abhijeet)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phonepeAmt">PhonePe Amount (₹)</label>
+            <input id="phonepeAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>PhonePe In Time (24h)</label>
+            <div class="time-select-group">
+              <select id="phonepeInHour"></select>
+              <span class="time-colon">:</span>
+              <select id="phonepeInMin"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label>PhonePe Out Time (24h)</label>
+            <div class="time-select-group">
+              <select id="phonepeOutHour"></select>
+              <span class="time-colon">:</span>
+              <select id="phonepeOutMin"></select>
+            </div>
+          </div>
+          <div class="field"><label for="cardAmt">Card POS (₹)</label><input id="cardAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" /></div>
+          <div class="field"><label for="entryAmt">Entry (₹)</label><input id="entryAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" /></div>
+          <div class="field"><label for="gharGadiAmt">घर गाडी (Ghar Gadi ₹)</label><input id="gharGadiAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" /></div>
+          <div class="field"><label for="personalAmt">Personal Fuel (₹)</label><input id="personalAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" /></div>
+          <div class="field">
+            <label for="cashSubmittedAmt" style="color:var(--dark);font-weight:800;">Cash Submitted (₹)</label>
+            <input id="cashSubmittedAmt" type="number" step="0.01" inputmode="decimal" placeholder="0" style="border:2px solid var(--dark);background:#f8fafc;" />
+          </div>
+        </div>
       </div>
 
-      <button id="submitShiftBtn" class="btn btn-primary">Save Shift to Database</button>
-      <button id="shareWaBtn" class="btn btn-wa">Open &amp; Send in WhatsApp</button>
+      <!-- Slip 1: Shift Settlement Slip -->
+      <div class="memo-box" id="memoArea">
+        <div class="memo-header">
+          <h2>SHIFT SETTLEMENT SLIP</h2>
+          <div class="memo-meta"><span id="mPerson">DSM: --</span><span id="mDate">Date: --</span></div>
+          <div class="memo-meta"><span id="mShift">Day</span><span id="mMachine">Machine: #335</span></div>
+          <div class="memo-meta" id="mTimeRow" style="display:none;font-size:11.5px;background:#fef3c7;padding:4px 6px;border-radius:5px;margin-top:5px;">
+            <span id="mOpenTime">Open: --</span><span id="mCloseTime">Close: --</span>
+          </div>
+          <div class="memo-meta" id="mPhonepeTimeRow" style="font-size:11px;margin-top:4px;">
+            <span id="mPhonepeIn">PhonePe In: --</span><span id="mPhonepeOut">PhonePe Out: --</span>
+          </div>
+        </div>
+        <table class="slip-table">
+          <thead><tr><th>Nozzle</th><th>Opening</th><th>Closing</th><th>Diff (L)</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--green);">A1 (P)</td><td id="tA1Open">0.00</td><td id="tA1Close">0.00</td><td id="tA1Diff">0.00</td></tr>
+            <tr><td style="color:var(--green);">B1 (P)</td><td id="tB1Open">0.00</td><td id="tB1Close">0.00</td><td id="tB1Diff">0.00</td></tr>
+            <tr><td style="color:var(--blue);">A2 (D)</td><td id="tA2Open">0.00</td><td id="tA2Close">0.00</td><td id="tA2Diff">0.00</td></tr>
+            <tr><td style="color:var(--blue);">B2 (D)</td><td id="tB2Open">0.00</td><td id="tB2Close">0.00</td><td id="tB2Diff">0.00</td></tr>
+          </tbody>
+        </table>
+        <div class="memo-line"><span>Petrol (<span id="mPetrolVol">0.00</span> L, T:<span id="mPTest">0</span> × ₹<span id="mPetrolRate">113.12</span>)</span><strong>₹ <span id="mPetrolSale">0.00</span></strong></div>
+        <div class="memo-line"><span>Diesel (<span id="mDieselVol">0.00</span> L, T:<span id="mDTest">0</span> × ₹<span id="mDieselRate">99.76</span>)</span><strong>₹ <span id="mDieselSale">0.00</span></strong></div>
+        <div class="memo-line"><span>Oil Pouch (P:<span id="mPPouchQty">0</span>, D:<span id="mDPouchQty">0</span>)</span><strong>₹ <span id="mOilSale">0.00</span></strong></div>
+        <div class="memo-total"><span>TOTAL SHIFT SALE</span><span>₹ <span id="mTotalSale">0.00</span></span></div>
+        <div class="memo-line"><span>(-) PhonePe</span><span>₹ <span id="mPhonepe">0.00</span></span></div>
+        <div class="memo-line"><span>(-) Card Payment</span><span>₹ <span id="mCard">0.00</span></span></div>
+        <div class="memo-line"><span>(-) Entry</span><span>₹ <span id="mEntry">0.00</span></span></div>
+        <div class="memo-line"><span>(+) Oil Bottle Sale</span><span>₹ <span id="mOilBottle">0.00</span></span></div>
+        <div class="memo-line" style="color:#15803d;font-weight:600;"><span>(+) Udhari Jama</span><span>₹ <span id="mUdhariJama">0.00</span></span></div>
+        <div class="memo-line"><span>(-) Udhari Given</span><span>₹ <span id="mUdhari">0.00</span></span></div>
+        <div class="memo-line"><span>(-) घर गाडी</span><span>₹ <span id="mGharGadi">0.00</span></span></div>
+        <div class="memo-line"><span>(-) Personal Fuel</span><span>₹ <span id="mPersonal">0.00</span></span></div>
+        <div class="memo-cash"><span>NET CASH TO SUBMIT</span><span>₹ <span id="mNetCash">0.00</span></span></div>
+        <div class="memo-submitted"><span>CASH SUBMITTED (रोख जमा)</span><span>₹ <span id="mCashSubmitted">0.00</span></span></div>
+        <div class="status-box status-barobar" id="statusBox">
+          <span id="statusLabel">हिशोब बरोबर (Barobar)</span>
+          <span id="statusDiff">₹ 0.00</span>
+        </div>
+      </div>
+
+      <!-- Slip 2: Udhari Given Slip -->
+      <div class="udhari-slip-box">
+        <div class="memo-header" style="border-bottom-color:#991b1b;"><h2 style="color:#991b1b;">UDHARI ENTRY SLIP (उधारी यादी)</h2></div>
+        <table class="slip-table udhari">
+          <thead><tr><th>#</th><th>Customer</th><th>Amount (₹)</th></tr></thead>
+          <tbody id="udhariSlipBody"><tr><td colspan="3" style="text-align:center;color:var(--muted);">No Udhari entries added</td></tr></tbody>
+        </table>
+        <div class="memo-total" style="border-color:#991b1b;color:#991b1b;margin-bottom:0;"><span>TOTAL UDHARI</span><span>₹ <span id="uTotalSlip">0.00</span></span></div>
+      </div>
+
+      <!-- Slip 3: Udhari Jama Slip -->
+      <div class="jama-slip-box">
+        <div class="memo-header" style="border-bottom-color:#15803d;"><h2 style="color:#15803d;">UDHARI JAMA SLIP (उधारी जमा यादी)</h2></div>
+        <table class="slip-table jama">
+          <thead><tr><th>#</th><th>Customer</th><th>Amount (₹)</th></tr></thead>
+          <tbody id="udhariJamaSlipBody"><tr><td colspan="3" style="text-align:center;color:var(--muted);">No Udhari Jama entries added</td></tr></tbody>
+        </table>
+        <div class="memo-total" style="border-color:#15803d;color:#15803d;margin-bottom:0;"><span>TOTAL UDHARI JAMA</span><span>₹ <span id="ujTotalSlip">0.00</span></span></div>
+      </div>
+
+      <!-- Slip 4: Oil Bottle Slip -->
+      <div class="oil-slip-box">
+        <div class="memo-header" style="border-bottom-color:#1e40af;"><h2 style="color:#1e40af;">OIL BOTTLE SALE SLIP (ऑईल विक्री)</h2></div>
+        <table class="slip-table oil">
+          <thead><tr><th>#</th><th>Product</th><th>Qty×Rate</th><th>Total (₹)</th></tr></thead>
+          <tbody id="oilSlipBody"><tr><td colspan="4" style="text-align:center;color:var(--muted);">No Oil Bottles sold</td></tr></tbody>
+        </table>
+        <div class="memo-total" style="border-color:#1e40af;color:#1e40af;margin-bottom:0;"><span>TOTAL OIL BOTTLE</span><span>₹ <span id="oTotalSlip">0.00</span></span></div>
+      </div>
+
+      <button id="submitShiftBtn" class="btn btn-primary" type="button">Send Shift</button>
+      <button id="copyWaBtn" class="btn btn-copy" type="button">Copy Summary for WhatsApp</button>
+      <button id="shareWaBtn" class="btn btn-wa" type="button">Open &amp; Send in WhatsApp</button>
+      <button id="clearShiftBtn" class="btn btn-clear" type="button">Clear Form (Oil, Udhari &amp; Jama)</button>
+
+      <div class="copy-fallback-box" id="copyFallbackBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:13px;color:#15803d;">Tap &amp; Hold inside box → Copy:</strong>
+          <button type="button" id="closeFallbackBtn" class="btn-sm">Close</button>
+        </div>
+        <textarea id="copyFallbackText" readonly onclick="this.focus();this.select();"></textarea>
+      </div>
     </div>
 
     <!-- ============ TAB 2: DAILY DSR ============ -->
@@ -526,10 +786,10 @@
       <div class="card">
         <div class="card-title">
           <span>Daily Sales Record (Last 14 Days)</span>
-          <button id="refreshDSR" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+          <button id="refreshDSR" class="btn-outline" type="button" style="padding:4px 10px;font-size:12px;">Refresh</button>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="report-table">
             <thead>
               <tr>
                 <th>Date</th><th class="num">Shifts</th><th class="num">Petrol (L)</th>
@@ -548,16 +808,26 @@
       <div class="card">
         <div class="card-title">
           <span>Customer Udhari Ledger</span>
-          <button id="refreshUdhari" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+          <button id="refreshUdhari" class="btn-outline" type="button" style="padding:4px 10px;font-size:12px;">Refresh</button>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="report-table">
             <thead>
               <tr>
-                <th>Customer</th><th class="num">Given (₹)</th><th class="num">Jama (₹)</th><th class="num">Pending (₹)</th>
+                <th>Customer</th><th class="num">Given (₹)</th><th class="num">Received (₹)</th><th class="num">Balance</th>
               </tr>
             </thead>
             <tbody id="udhariBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Customer</th><th>Type</th><th class="num">Amount</th><th>Handled By</th>
+              </tr>
+            </thead>
+            <tbody id="udhariTransactionsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -568,10 +838,10 @@
       <div class="card">
         <div class="card-title">
           <span>Staff Variance (Jasta / Kami)</span>
-          <button id="refreshVar" class="btn-outline" style="padding:4px 10px;font-size:12px;">Refresh</button>
+          <button id="refreshVar" class="btn-outline" type="button" style="padding:4px 10px;font-size:12px;">Refresh</button>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="report-table">
             <thead>
               <tr>
                 <th>DSM</th><th>QR</th><th class="num">Shifts</th>
@@ -583,28 +853,181 @@
         </div>
       </div>
     </div>
+
+    <!-- ============ ADMIN DEVICE APPROVAL ============ -->
+    <div id="tabDevices" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Approved Staff Devices</span>
+          <button id="refreshDevices" class="btn-outline" type="button" style="padding:4px 10px;font-size:12px;">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Device ID</th><th>Label</th><th>Status</th><th>Entries</th><th>Registered</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="devicesBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+        </div>
+        <div id="deviceEntriesPanel" class="table-wrap" style="margin-top:12px;">
+          <div id="deviceEntriesBody" class="hint">Select View on a device to inspect its shifts.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ADMIN OPERATIONS ============ -->
+    <div id="tabAdminOps" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">Add / Update Staff Person</div>
+        <form id="staffPersonForm">
+          <div class="grid-2">
+            <div class="field"><label for="staffName">Name</label><input id="staffName" required /></div>
+            <div class="field"><label for="staffQr">QR Code</label><input id="staffQr" required /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Staff Person</button>
+        </form>
+        <div id="staffPersonList" style="margin-top:12px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Add Oil / Pouch Stock</div>
+        <form id="stockForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="stockCategory">Category</label>
+              <select id="stockCategory">
+                <option value="oil_bottle">Oil Bottle</option>
+                <option value="petrol_pouch">Petrol Pouch</option>
+                <option value="diesel_pouch">Diesel Pouch</option>
+              </select>
+            </div>
+            <div class="field"><label for="stockName">Item Name</label><input id="stockName" placeholder="Required for oil bottle" /></div>
+            <div class="field"><label for="stockQty">Quantity to Add</label><input id="stockQty" type="number" min="1" step="1" required /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Add Stock</button>
+        </form>
+        <div id="stockList" style="margin-top:12px;"></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script type="module">
   import {
-    USUAL_UDHARI, formatINR, getShiftDateTimeInfo, calculateShift
+    USUAL_UDHARI,
+    formatINR,
+    getShiftDateTimeInfo,
+    calculateShift,
+    addDaysToISODate
   } from "./core/calc.js";
   import { login, logout, getCurrentProfile } from "./services/auth.js";
   import {
     getOilProducts, getLastClosingReadings, submitShift,
-    getDailyDSR, getUdhariLedger, getStaffVariance
+    getDailyDSR, getUdhariLedger, getUdhariTransactions, getStaffVariance,
+    getStaffMembers, ensureStaffDevice, getStaffDevices, setStaffDeviceStatus,
+    saveStaffMember, getAdminStock, addStock, verifyStaffDevice, getDeviceEntries
   } from "./services/dataApi.js";
 
   const $ = (id) => document.getElementById(id);
 
+  function escapeHtml(value) {
+    const div = document.createElement("div");
+    div.textContent = value == null ? "" : String(value);
+    return div.innerHTML;
+  }
+
   let currentProfile = null;
   let oilProducts = [];
-  let oilEntries = [];
-  let udhariGiven = [];
-  let udhariJama = [];
+  let oilRowsState = [];
+  let udhariGivenState = [];
+  let udhariJamaState = [];
+  let staffMembers = [];
+  let deviceId = "";
+  let deviceApproved = false;
+  let deviceVerified = false;
 
-  // Default date = today
+  function getOrCreateDeviceId() {
+    const key = "pp_device_id";
+    try {
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch {
+      return "";
+    }
+  }
+
+  function loadStaffMembers() {
+    const select = $("staffMemberSelect");
+    select.innerHTML = `<option value="">-- Select Staff Person --</option>`;
+    const qrSelect = $("qrSelect");
+    qrSelect.innerHTML = "";
+    staffMembers.forEach((person) => {
+      const option = document.createElement("option");
+      option.value = person.id;
+      option.textContent = `${person.full_name} (QR: ${person.qr_code})`;
+      select.appendChild(option);
+      const qrOption = document.createElement("option");
+      qrOption.value = person.qr_code;
+      qrOption.textContent = `${person.qr_code} (${person.full_name})`;
+      qrSelect.appendChild(qrOption);
+    });
+    renderCustomerRows("ugList", udhariGivenState, "udhari-row", "₹ Amt");
+    renderCustomerRows("ujList", udhariJamaState, "jama-row", "₹ Jama");
+  }
+
+  async function initializeDevice() {
+    deviceId = getOrCreateDeviceId();
+    if (!deviceId) {
+      $("deviceStatus").textContent = "Device ID unavailable. Enable browser storage and reload.";
+      return;
+    }
+
+    try {
+      const device = await ensureStaffDevice(deviceId, navigator.userAgent);
+      deviceApproved = Boolean(device && device.active);
+      deviceVerified = deviceApproved;
+      $("deviceStatus").textContent = deviceApproved
+        ? `Device verified: ${deviceId}`
+        : `Device pending verification: ${deviceId}. Entries remain allowed.`;
+      $("submitShiftBtn").disabled = false;
+    } catch (err) {
+      $("deviceStatus").textContent = "Device registration failed: " + err.message;
+    }
+  }
+
+  function populateTimeSelects() {
+    const hrs = ['<option value="">HH</option>'];
+    for (let h = 0; h < 24; h++) {
+      const v = String(h).padStart(2, "0");
+      hrs.push(`<option value="${v}">${v}</option>`);
+    }
+    const mins = ['<option value="">MM</option>'];
+    for (let m = 0; m < 60; m++) {
+      const v = String(m).padStart(2, "0");
+      mins.push(`<option value="${v}">${v}</option>`);
+    }
+    $("openHour").innerHTML = hrs.join("");
+    $("closeHour").innerHTML = hrs.join("");
+    $("openMin").innerHTML = mins.join("");
+    $("closeMin").innerHTML = mins.join("");
+    $("phonepeInHour").innerHTML = hrs.join("");
+    $("phonepeOutHour").innerHTML = hrs.join("");
+    $("phonepeInMin").innerHTML = mins.join("");
+    $("phonepeOutMin").innerHTML = mins.join("");
+  }
+  populateTimeSelects();
+
+  USUAL_UDHARI.forEach((name) => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    $("udhariSuggestions").appendChild(opt);
+  });
+
   function setToday() {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -621,15 +1044,31 @@
     setTimeout(() => el.classList.add("hidden"), 5000);
   }
 
-  // Populate Udhari suggestions
-  USUAL_UDHARI.forEach(name => {
-    const opt = document.createElement("option");
-    opt.value = name;
-    $("udhariSuggestions").appendChild(opt);
-  });
+  function getTimeValue(hrId, minId) {
+    const h = $(hrId).value;
+    const m = $(minId).value;
+    if (!h && !m) return "";
+    return `${h || "00"}:${m || "00"}`;
+  }
+
+  function restoreFuelRates() {
+    try {
+      const petrolRate = localStorage.getItem("pp_petrol_rate");
+      const dieselRate = localStorage.getItem("pp_diesel_rate");
+      if (petrolRate !== null) $("petrolRate").value = petrolRate;
+      if (dieselRate !== null) $("dieselRate").value = dieselRate;
+    } catch {}
+  }
+
+  function persistFuelRate(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  }
 
   // ==================== AUTH BOOTSTRAP ====================
   async function initApp() {
+    restoreFuelRates();
     try {
       currentProfile = await getCurrentProfile();
     } catch {
@@ -646,14 +1085,28 @@
     $("appScreen").classList.remove("hidden");
     $("roleBadge").textContent = currentProfile.role.toUpperCase();
     $("headerSub").textContent = `${currentProfile.full_name}${currentProfile.qr_code ? " • QR " + currentProfile.qr_code : ""}`;
+    if (currentProfile.qr_code) $("qrSelect").value = currentProfile.qr_code;
 
     const isManager = currentProfile.role === "admin" || currentProfile.role === "manager";
-    document.querySelectorAll(".manager-only").forEach(el => {
-      el.classList.toggle("hidden", !isManager);
-    });
+    document.querySelectorAll(".manager-only").forEach((el) => el.classList.toggle("hidden", !isManager));
+    document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", currentProfile.role !== "admin"));
+    if (currentProfile.role !== "staff") {
+      $("submitShiftBtn").disabled = true;
+      $("deviceStatus").textContent = "Shift submission is available from the Staff login.";
+    }
 
     setToday();
     await loadProducts();
+    try {
+      staffMembers = await getStaffMembers();
+      loadStaffMembers();
+      if (currentProfile.qr_code) $("qrSelect").value = currentProfile.qr_code;
+    } catch (err) {
+      showMsg("Failed to load staff persons: " + err.message, true);
+    }
+    if (currentProfile.role === "staff") {
+      await initializeDevice();
+    }
     await loadLastReadings($("machineId").value);
     recalc();
   }
@@ -679,17 +1132,21 @@
   });
 
   // ==================== TABS ====================
-  document.querySelectorAll(".tab-btn").forEach(btn => {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
       btn.classList.add("active");
       const tabId = btn.dataset.tab;
       $(tabId).classList.remove("hidden");
-
       if (tabId === "tabDSR") loadDSR();
       if (tabId === "tabUdhari") loadUdhari();
       if (tabId === "tabVariance") loadVariance();
+      if (tabId === "tabDevices") loadDevices();
+      if (tabId === "tabAdminOps") {
+        loadAdminStaffMembers();
+        loadAdminStock();
+      }
     });
   });
 
@@ -697,28 +1154,21 @@
   async function loadProducts() {
     try {
       oilProducts = await getOilProducts(currentProfile.role);
-      const sel = $("oilSelect");
-      sel.innerHTML = `<option value="">-- Select Oil Product --</option>`;
-      oilProducts.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = `${p.name} — ₹${p.our_price}`;
-        sel.appendChild(opt);
-      });
+      renderOilList();
     } catch (err) {
       showMsg("Failed to load oil products: " + err.message, true);
     }
   }
 
   async function loadLastReadings(machineId) {
-    $("lastReadingHint").textContent = "Fetching...";
+    $("lastReadingHint").textContent = "Fetching previous readings...";
     try {
       const res = await getLastClosingReadings(machineId);
       if (!res) {
         $("lastReadingHint").textContent = "No previous shift";
         return;
       }
-      const r = res.readings;
+      const r = res.readings || {};
       if (r.A1 !== undefined) $("a1Open").value = r.A1;
       if (r.B1 !== undefined) $("b1Open").value = r.B1;
       if (r.A2 !== undefined) $("a2Open").value = r.A2;
@@ -731,162 +1181,364 @@
   }
 
   $("machineId").addEventListener("change", (e) => loadLastReadings(e.target.value));
+  $("petrolRate").addEventListener("input", (e) => persistFuelRate("pp_petrol_rate", e.target.value));
+  $("dieselRate").addEventListener("input", (e) => persistFuelRate("pp_diesel_rate", e.target.value));
 
-  // ==================== DYNAMIC LISTS ====================
-  function renderList(elId, arr, labelFn, onRemove) {
-    const el = $(elId);
+  // ==================== DYNAMIC LISTS (OIL / UDHARI / JAMA) ====================
+  function buildOilOptions(selectedId) {
+    const opts = [`<option value="">-- Select Oil Product --</option>`];
+    oilProducts.forEach((p) => {
+      const sel = String(p.id) === String(selectedId) ? "selected" : "";
+      opts.push(`<option value="${escapeHtml(p.id)}" data-price="${escapeHtml(p.our_price)}" ${sel}>${escapeHtml(p.name)} — ₹${escapeHtml(p.our_price)}</option>`);
+    });
+    opts.push(`<option value="__NEW_OIL__" ${selectedId === "__NEW_OIL__" ? "selected" : ""}>+ Custom / Other Oil</option>`);
+    return opts.join("");
+  }
+
+  function renderOilList() {
+    const el = $("oilList");
     el.innerHTML = "";
-    arr.forEach((item, idx) => {
-      const row = document.createElement("div");
-      row.className = "list-item";
-      row.innerHTML = `<span>${labelFn(item)}</span><button type="button">&times;</button>`;
-      row.querySelector("button").addEventListener("click", () => {
-        arr.splice(idx, 1);
-        onRemove();
+    oilRowsState.forEach((row, idx) => {
+      const div = document.createElement("div");
+      div.className = "oil-row";
+      div.innerHTML = `
+        <select class="o-select">${buildOilOptions(row.product_id)}</select>
+        <input type="text" class="o-custom custom-name-input" placeholder="Enter oil name..." value="${escapeHtml(row.custom_name || "")}" style="display:${row.product_id === "__NEW_OIL__" ? "block" : "none"};border-color:#60a5fa;" />
+        <div class="oil-row-bottom">
+          <div><label style="font-size:11px;margin-bottom:2px;">Qty</label><input type="number" min="1" step="1" class="o-qty" value="${row.qty}" /></div>
+          <div><label style="font-size:11px;margin-bottom:2px;">Rate (₹)</label><input type="number" step="0.01" class="o-rate" value="${row.rate}" /></div>
+          <button type="button" class="btn-del-row" style="margin-top:15px;">✕</button>
+        </div>
+      `;
+      const sel = div.querySelector(".o-select");
+      const customInp = div.querySelector(".o-custom");
+      const qtyInp = div.querySelector(".o-qty");
+      const rateInp = div.querySelector(".o-rate");
+
+      sel.addEventListener("change", () => {
+        row.product_id = sel.value;
+        if (sel.value === "__NEW_OIL__") {
+          customInp.style.display = "block";
+          row.rate = "";
+          rateInp.value = "";
+        } else {
+          customInp.style.display = "none";
+          row.custom_name = "";
+          const prod = oilProducts.find((p) => String(p.id) === String(sel.value));
+          row.rate = prod ? Number(prod.our_price) : 0;
+          rateInp.value = row.rate;
+        }
         recalc();
       });
-      el.appendChild(row);
+      customInp.addEventListener("input", () => { row.custom_name = customInp.value; recalc(); });
+      qtyInp.addEventListener("input", () => { row.qty = Math.max(0, Math.floor(Number(qtyInp.value) || 0)); recalc(); });
+      rateInp.addEventListener("input", () => { row.rate = Number(rateInp.value) || 0; recalc(); });
+      div.querySelector(".btn-del-row").addEventListener("click", () => {
+        oilRowsState.splice(idx, 1);
+        renderOilList();
+        recalc();
+      });
+      el.appendChild(div);
     });
   }
 
-  const renderOilList = () => renderList(
-    "oilList", oilEntries,
-    (o) => `${o.name} × ${o.qty} = <strong>₹${formatINR(o.qty * o.rate)}</strong>`,
-    renderOilList
-  );
-  const renderUgList = () => renderList(
-    "ugList", udhariGiven,
-    (u) => `${u.name} — <strong>₹${formatINR(u.amount)}</strong>`,
-    renderUgList
-  );
-  const renderUjList = () => renderList(
-    "ujList", udhariJama,
-    (u) => `${u.name} — <strong>₹${formatINR(u.amount)}</strong>`,
-    renderUjList
-  );
+  function renderCustomerRows(containerId, arr, cssClass, amtPlaceholder) {
+    const el = $(containerId);
+    el.innerHTML = "";
+    arr.forEach((row, idx) => {
+      const div = document.createElement("div");
+      div.className = cssClass;
+      const opts = USUAL_UDHARI.map((n) => `<option value="${n}" ${row.preset === n ? "selected" : ""}>${n}</option>`).join("")
+        + `<option value="__NEW__" ${row.preset === "__NEW__" ? "selected" : ""}>+ New Name</option>`;
+      const viaOpts = [`<option value="">-- Handled By --</option>`]
+        .concat(staffMembers.map((person) => `<option value="${escapeHtml(person.id)}" ${row.via_id === person.id ? "selected" : ""}>${escapeHtml(person.full_name)} (QR: ${escapeHtml(person.qr_code)})</option>`))
+        .join("");
+      div.innerHTML = `
+        <div class="row-top">
+          <select class="c-select">${opts}</select>
+          <input type="number" step="0.01" class="c-amt" placeholder="${escapeHtml(amtPlaceholder)}" value="${escapeHtml(row.amount)}" />
+          <button type="button" class="btn-del-row">✕</button>
+        </div>
+        <input type="text" class="c-custom custom-name-input" placeholder="Customer name..." value="${escapeHtml(row.custom_name || "")}" style="display:${row.preset === "__NEW__" ? "block" : "none"};" />
+        <select class="c-via" style="margin-top:8px;">${viaOpts}</select>
+      `;
+      const sel = div.querySelector(".c-select");
+      const customInp = div.querySelector(".c-custom");
+      const amtInp = div.querySelector(".c-amt");
+      const viaSelect = div.querySelector(".c-via");
+
+      sel.addEventListener("change", () => {
+        row.preset = sel.value;
+        customInp.style.display = sel.value === "__NEW__" ? "block" : "none";
+        recalc();
+      });
+      customInp.addEventListener("input", () => { row.custom_name = customInp.value; recalc(); });
+      amtInp.addEventListener("input", () => { row.amount = Number(amtInp.value) || 0; recalc(); });
+      viaSelect.addEventListener("change", () => {
+        row.via_id = viaSelect.value;
+        recalc();
+      });
+      div.querySelector(".btn-del-row").addEventListener("click", () => {
+        arr.splice(idx, 1);
+        renderCustomerRows(containerId, arr, cssClass, amtPlaceholder);
+        recalc();
+      });
+      el.appendChild(div);
+    });
+  }
 
   $("addOilBtn").addEventListener("click", () => {
-    const id = $("oilSelect").value;
-    const qty = Math.max(1, Math.floor(Number($("oilQty").value) || 0));
-    if (!id) return;
-    const prod = oilProducts.find(p => String(p.id) === String(id));
-    if (!prod) return;
-    oilEntries.push({
-      product_id: prod.id,
-      name: prod.name,
-      qty,
-      rate: Number(prod.our_price),
-      dealer_price: prod.dealer_price !== undefined ? Number(prod.dealer_price) : null
+    const first = oilProducts[0];
+    oilRowsState.push({
+      product_id: first ? first.id : "__NEW_OIL__",
+      custom_name: "",
+      qty: 1,
+      rate: first ? Number(first.our_price) : 0
     });
-    $("oilSelect").value = "";
-    $("oilQty").value = 1;
     renderOilList();
     recalc();
   });
 
   $("addUgBtn").addEventListener("click", () => {
-    const name = $("ugName").value.trim();
-    const amount = Number($("ugAmt").value) || 0;
-    if (!name || amount <= 0) return;
-    udhariGiven.push({ name, amount });
-    $("ugName").value = "";
-    $("ugAmt").value = "";
-    renderUgList();
+    udhariGivenState.push({ preset: USUAL_UDHARI[0], custom_name: "", amount: "", via_id: "" });
+    renderCustomerRows("ugList", udhariGivenState, "udhari-row", "₹ Amt");
     recalc();
   });
 
   $("addUjBtn").addEventListener("click", () => {
-    const name = $("ujName").value.trim();
-    const amount = Number($("ujAmt").value) || 0;
-    if (!name || amount <= 0) return;
-    udhariJama.push({ name, amount });
-    $("ujName").value = "";
-    $("ujAmt").value = "";
-    renderUjList();
+    udhariJamaState.push({ preset: USUAL_UDHARI[0], custom_name: "", amount: "", via_id: "" });
+    renderCustomerRows("ujList", udhariJamaState, "jama-row", "₹ Jama");
     recalc();
   });
 
-  // ==================== CALCULATION ====================
-  function getFormInput() {
-    return {
-      a1Open: $("a1Open").value, a1Close: $("a1Close").value,
-      b1Open: $("b1Open").value, b1Close: $("b1Close").value,
-      a2Open: $("a2Open").value, a2Close: $("a2Close").value,
-      b2Open: $("b2Open").value, b2Close: $("b2Close").value,
+  function collectOilEntries() {
+    return oilRowsState.map((r) => {
+      const prod = oilProducts.find((p) => String(p.id) === String(r.product_id));
+      const name = r.product_id === "__NEW_OIL__" ? (r.custom_name.trim() || "Other Oil Bottle") : (prod ? prod.name : "Oil Bottle");
+      return {
+        product_id: prod ? prod.id : null,
+        name,
+        qty: Math.max(0, Math.floor(Number(r.qty) || 0)),
+        rate: Number(r.rate) || 0,
+        dealer_price: prod && prod.dealer_price !== undefined ? Number(prod.dealer_price) : null
+      };
+    }).filter((o) => o.qty > 0);
+  }
+
+  function collectCustomerEntries(arr, fallbackName) {
+    return arr.map((r) => {
+      const via = staffMembers.find((person) => person.id === r.via_id);
+      return {
+        name: r.preset === "__NEW__" ? (r.custom_name.trim() || fallbackName) : r.preset,
+        amount: Number(r.amount) || 0,
+        via_id: via ? via.id : null,
+        via_name: via ? via.full_name : null,
+        via_qr_code: via ? via.qr_code : null
+      };
+    }).filter((u) => u.amount > 0);
+  }
+
+  // ==================== CALCULATION & SLIP SYNC ====================
+  function recalc() {
+    const openTime = getTimeValue("openHour", "openMin");
+    const closeTime = getTimeValue("closeHour", "closeMin");
+    const dt = getShiftDateTimeInfo($("shiftDate").value, openTime, closeTime);
+
+    $("rolloverBadge").classList.toggle("hidden", !dt.isNextDay);
+    $("datePreview").textContent = dt.hasAnyTime ? `Open: ${dt.openDisplay}  →  Close: ${dt.closeDisplay}` : "";
+
+    const oilEntries = collectOilEntries();
+    const ugEntries = collectCustomerEntries(udhariGivenState, "New Customer");
+    const ujEntries = collectCustomerEntries(udhariJamaState, "Customer");
+
+    const res = calculateShift({
+      a1Open: $("a1Enabled").checked ? $("a1Open").value : "", a1Close: $("a1Enabled").checked ? $("a1Close").value : "",
+      b1Open: $("b1Enabled").checked ? $("b1Open").value : "", b1Close: $("b1Enabled").checked ? $("b1Close").value : "",
+      a2Open: $("a2Enabled").checked ? $("a2Open").value : "", a2Close: $("a2Enabled").checked ? $("a2Close").value : "",
+      b2Open: $("b2Enabled").checked ? $("b2Open").value : "", b2Close: $("b2Enabled").checked ? $("b2Close").value : "",
       petrolRate: $("petrolRate").value, dieselRate: $("dieselRate").value,
       petrolTest: $("petrolTest").value, dieselTest: $("dieselTest").value,
       petrolPouchQty: $("petrolPouchQty").value, dieselPouchQty: $("dieselPouchQty").value,
-      oilEntries, udhariGiven, udhariJama,
+      oilEntries, udhariGiven: ugEntries, udhariJama: ujEntries,
       phonepeAmt: $("phonepeAmt").value, cardAmt: $("cardAmt").value,
       entryAmt: $("entryAmt").value, gharGadiAmt: $("gharGadiAmt").value,
       personalAmt: $("personalAmt").value, cashSubmittedAmt: $("cashSubmittedAmt").value
-    };
-  }
-
-  function recalc() {
-    const dt = getShiftDateTimeInfo($("shiftDate").value, $("openTime").value, $("closeTime").value);
-    $("rolloverBadge").classList.toggle("hidden", !dt.isNextDay);
-    $("datePreview").textContent = dt.hasAnyTime
-      ? `Open: ${dt.openDisplay}  →  Close: ${dt.closeDisplay}`
-      : "";
-
-    const res = calculateShift(getFormInput());
-
-    [["a1", "a1Diff"], ["b1", "b1Diff"], ["a2", "a2Diff"], ["b2", "b2Diff"]].forEach(([k, id]) => {
-      const nz = res.nozzles[k];
-      const el = $(id);
-      el.textContent = nz.valid ? nz.diff.toFixed(2) : "ERR";
-      el.classList.toggle("nz-err", !nz.valid);
     });
 
-    $("sumPetrol").textContent = `${res.netPetrol.toFixed(2)} L (₹${formatINR(res.petrolSale)})`;
-    $("sumDiesel").textContent = `${res.netDiesel.toFixed(2)} L (₹${formatINR(res.dieselSale)})`;
-    $("sumPouches").textContent = `₹${formatINR(res.oilPouchSale)}`;
-    $("sumShiftSale").textContent = `₹${formatINR(res.totalShiftSale)}`;
-    $("sumOilBottles").textContent = `₹${formatINR(res.oilBottleTotal)}`;
-    $("sumUj").textContent = `₹${formatINR(res.udhariJamaTotal)}`;
-    $("sumUg").textContent = `₹${formatINR(res.udhariGivenTotal)}`;
-    $("sumNetCash").textContent = `₹${formatINR(res.netCashDue)}`;
-    $("sumCashSub").textContent = `₹${formatINR(res.cashSubmitted)}`;
+    // Nozzle diffs & error states
+    [
+      ["a1", "a1Open", "a1Close", "a1Liters", "a1Err", "tA1Open", "tA1Close", "tA1Diff"],
+      ["b1", "b1Open", "b1Close", "b1Liters", "b1Err", "tB1Open", "tB1Close", "tB1Diff"],
+      ["a2", "a2Open", "a2Close", "a2Liters", "a2Err", "tA2Open", "tA2Close", "tA2Diff"],
+      ["b2", "b2Open", "b2Close", "b2Liters", "b2Err", "tB2Open", "tB2Close", "tB2Diff"]
+    ].forEach(([k, oId, cId, lId, eId, tO, tC, tD]) => {
+      const nz = res.nozzles[k];
+      const enabledId = `${k}Enabled`;
+      const enabled = $(enabledId).checked;
+      const oVal = parseFloat($(oId).value);
+      const cVal = parseFloat($(cId).value);
+      $(tO).textContent = enabled && !isNaN(oVal) ? oVal.toFixed(2) : "0.00";
+      $(tC).textContent = enabled && !isNaN(cVal) ? cVal.toFixed(2) : "0.00";
+      $(eId).style.display = enabled && !nz.valid ? "block" : "none";
+      $(lId).textContent = enabled ? (nz.valid ? `${nz.diff.toFixed(2)} L` : "ERROR") : "SKIPPED";
+      $(lId).classList.toggle("nz-err", enabled && !nz.valid);
+      $(tD).textContent = enabled ? (nz.valid ? nz.diff.toFixed(2) : "ERR") : "SKIP";
+    });
 
-    const st = $("sumStatus");
-    st.textContent = `${res.statusLabel} • ₹${formatINR(Math.abs(res.jastaKami))}`;
-    st.className = "status-pill " + (
-      res.jastaKami < -0.005 ? "st-kami" :
-      res.jastaKami > 0.005 ? "st-jasta" : "st-ok"
-    );
-    return { dt, res };
+    $("netPetrolVol").value = `${res.netPetrol.toFixed(2)} L`;
+    $("netDieselVol").value = `${res.netDiesel.toFixed(2)} L`;
+
+    // Slip 1 header & lines
+    const dsmName = currentProfile ? currentProfile.full_name : "DSM";
+    const qrCode = $("qrSelect").value || "--";
+    const selectedPerson = staffMembers.find((person) => person.id === $("staffMemberSelect").value);
+    const shiftPerson = selectedPerson
+      ? `${selectedPerson.full_name} (QR: ${selectedPerson.qr_code})`
+      : "Staff person not selected";
+    $("mPerson").textContent = `DSM: ${dsmName} | Person: ${shiftPerson} | PhonePe QR: ${qrCode}`;
+    $("mDate").textContent = `Date: ${dt.openDateStr || "--"}`;
+    $("mShift").textContent = $("shiftType").value === "night" ? "Night" : "Day (Morning)";
+    $("mMachine").textContent = `Machine: #${$("machineId").value}`;
+    $("mTimeRow").style.display = dt.hasAnyTime ? "flex" : "none";
+    $("mOpenTime").textContent = `Open: ${dt.openDisplay}`;
+    $("mCloseTime").textContent = `Close: ${dt.closeDisplay}`;
+    $("mPhonepeIn").textContent = `PhonePe In: ${getTimeValue("phonepeInHour", "phonepeInMin") || "--"}`;
+    $("mPhonepeOut").textContent = `PhonePe Out: ${getTimeValue("phonepeOutHour", "phonepeOutMin") || "--"}`;
+
+    $("mPetrolVol").textContent = res.netPetrol.toFixed(2);
+    $("mPTest").textContent = Number($("petrolTest").value) || 0;
+    $("mPetrolRate").textContent = (Number($("petrolRate").value) || 0).toFixed(2);
+    $("mPetrolSale").textContent = formatINR(res.petrolSale);
+
+    $("mDieselVol").textContent = res.netDiesel.toFixed(2);
+    $("mDTest").textContent = Number($("dieselTest").value) || 0;
+    $("mDieselRate").textContent = (Number($("dieselRate").value) || 0).toFixed(2);
+    $("mDieselSale").textContent = formatINR(res.dieselSale);
+
+    $("mPPouchQty").textContent = Math.max(0, Math.floor(Number($("petrolPouchQty").value) || 0));
+    $("mDPouchQty").textContent = Math.max(0, Math.floor(Number($("dieselPouchQty").value) || 0));
+    $("mOilSale").textContent = formatINR(res.oilPouchSale);
+    $("mTotalSale").textContent = formatINR(res.totalShiftSale);
+
+    $("mPhonepe").textContent = formatINR($("phonepeAmt").value);
+    $("mCard").textContent = formatINR($("cardAmt").value);
+    $("mEntry").textContent = formatINR($("entryAmt").value);
+    $("mOilBottle").textContent = formatINR(res.oilBottleTotal);
+    $("mUdhariJama").textContent = formatINR(res.udhariJamaTotal);
+    $("mUdhari").textContent = formatINR(res.udhariGivenTotal);
+    $("mGharGadi").textContent = formatINR($("gharGadiAmt").value);
+    $("mPersonal").textContent = formatINR($("personalAmt").value);
+    $("mNetCash").textContent = formatINR(res.netCashDue);
+    $("mCashSubmitted").textContent = formatINR(res.cashSubmitted);
+
+    const statusBox = $("statusBox");
+    $("statusLabel").textContent = res.statusLabel;
+    if (res.jastaKami < -0.005) {
+      statusBox.className = "status-box status-kami";
+      $("statusDiff").textContent = `- ₹ ${formatINR(Math.abs(res.jastaKami))}`;
+    } else if (res.jastaKami > 0.005) {
+      statusBox.className = "status-box status-jasta";
+      $("statusDiff").textContent = `+ ₹ ${formatINR(res.jastaKami)}`;
+    } else {
+      statusBox.className = "status-box status-barobar";
+      $("statusDiff").textContent = "₹ 0.00";
+    }
+
+    // Subtotals & Slips 2, 3, 4
+    $("oilCardTotal").textContent = `₹ ${formatINR(res.oilBottleTotal)}`;
+    $("oTotalSlip").textContent = formatINR(res.oilBottleTotal);
+    $("oilSlipBody").innerHTML = oilEntries.length
+      ? oilEntries.map((o, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(o.name)}</td><td>${escapeHtml(o.qty)}×${escapeHtml(o.rate)}</td><td>₹ ${escapeHtml(formatINR(o.qty * o.rate))}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No Oil Bottles sold</td></tr>`;
+
+    $("udhariCardTotal").textContent = `₹ ${formatINR(res.udhariGivenTotal)}`;
+    $("uTotalSlip").textContent = formatINR(res.udhariGivenTotal);
+    $("udhariSlipBody").innerHTML = ugEntries.length
+      ? ugEntries.map((u, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(u.name)}${u.via_name ? `<br><small>Via: ${escapeHtml(u.via_name)} (${escapeHtml(u.via_qr_code)})</small>` : ""}</td><td>₹ ${escapeHtml(formatINR(u.amount))}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="text-align:center;color:var(--muted);">No Udhari entries added</td></tr>`;
+
+    $("udhariJamaCardTotal").textContent = `₹ ${formatINR(res.udhariJamaTotal)}`;
+    $("ujTotalSlip").textContent = formatINR(res.udhariJamaTotal);
+    $("udhariJamaSlipBody").innerHTML = ujEntries.length
+      ? ujEntries.map((u, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(u.name)}${u.via_name ? `<br><small>Via: ${escapeHtml(u.via_name)} (${escapeHtml(u.via_qr_code)})</small>` : ""}</td><td>₹ ${escapeHtml(formatINR(u.amount))}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="text-align:center;color:var(--muted);">No Udhari Jama entries added</td></tr>`;
+
+    return { dt, res, oilEntries, ugEntries, ujEntries, openTime, closeTime };
   }
 
-  document.querySelectorAll("#tabShift input, #tabShift select").forEach(el => {
+  document.querySelectorAll("#tabShift input, #tabShift select").forEach((el) => {
     el.addEventListener("input", recalc);
     el.addEventListener("change", recalc);
   });
 
+  // ==================== CLEAR FORM (FIXES JAMA RESET) ====================
+  $("clearShiftBtn").addEventListener("click", () => {
+    ["openHour", "openMin", "closeHour", "closeMin",
+     "phonepeInHour", "phonepeInMin", "phonepeOutHour", "phonepeOutMin",
+     "a1Open", "a1Close", "b1Open", "b1Close", "a2Open", "a2Close", "b2Open", "b2Close",
+     "petrolPouchQty", "dieselPouchQty", "phonepeAmt", "cardAmt", "entryAmt",
+     "gharGadiAmt", "personalAmt", "cashSubmittedAmt"].forEach((id) => {
+      $(id).value = "";
+    });
+    ["a1Enabled", "b1Enabled", "a2Enabled", "b2Enabled"].forEach((id) => {
+      $(id).checked = true;
+    });
+    $("petrolTest").value = "0";
+    $("dieselTest").value = "0";
+    oilRowsState = [];
+    udhariGivenState = [];
+    udhariJamaState = [];
+    renderOilList();
+    renderCustomerRows("ugList", udhariGivenState, "udhari-row", "₹ Amt");
+    renderCustomerRows("ujList", udhariJamaState, "jama-row", "₹ Jama");
+    recalc();
+  });
+
   // ==================== SUBMIT SHIFT ====================
   $("submitShiftBtn").addEventListener("click", async () => {
-    const { dt, res } = recalc();
+    const { dt, res, oilEntries, ugEntries, ujEntries, openTime, closeTime } = recalc();
     const shiftDate = $("shiftDate").value;
     const pRate = Number($("petrolRate").value) || 0;
     const dRate = Number($("dieselRate").value) || 0;
+    const selectedPerson = staffMembers.find((person) => person.id === $("staffMemberSelect").value);
+    const enabledNozzles = ["a1", "b1", "a2", "b2"].filter((key) => $(`${key}Enabled`).checked);
+    const phonepeInTime = getTimeValue("phonepeInHour", "phonepeInMin");
+    const phonepeOutTime = getTimeValue("phonepeOutHour", "phonepeOutMin");
+    const phonepeCrossesDay = phonepeInTime && phonepeOutTime &&
+      (phonepeOutTime.split(":").map(Number)[0] * 60 + phonepeOutTime.split(":").map(Number)[1] <
+       phonepeInTime.split(":").map(Number)[0] * 60 + phonepeInTime.split(":").map(Number)[1]);
 
     if (!shiftDate || pRate <= 0 || dRate <= 0) {
       return showMsg("Please enter Opening Date, Petrol Rate, and Diesel Rate.", true);
     }
-    if (["a1", "b1", "a2", "b2"].some(k => !res.nozzles[k].valid)) {
+    if (currentProfile.role === "staff" && !selectedPerson) {
+      return showMsg("Please select the shift person.", true);
+    }
+    const entriesMissingVia = [...ugEntries, ...ujEntries].some((entry) => !entry.via_id);
+    if (entriesMissingVia) {
+      return showMsg("Select the person who handled each Udhari/Given/Received entry.", true);
+    }
+    const meterKeys = ["a1", "b1", "a2", "b2"];
+    const meterIds = ["a1Open", "a1Close", "b1Open", "b1Close", "a2Open", "a2Close", "b2Open", "b2Close"];
+    const enabledMeterIds = enabledNozzles.flatMap((key) => [`${key}Open`, `${key}Close`]);
+    if (!enabledNozzles.length) {
+      return showMsg("Select at least one nozzle.", true);
+    }
+    if (enabledMeterIds.some((id) => String($(id).value).trim() === "")) {
+      return showMsg("Please enter all opening and closing meter readings.", true);
+    }
+    if (enabledMeterIds.some((id) => !Number.isFinite(Number($(id).value)))) {
+      return showMsg("Meter readings must be valid numbers.", true);
+    }
+    if (enabledNozzles.some((k) => !res.nozzles[k].valid)) {
       return showMsg("Closing meter reading cannot be less than Opening reading.", true);
     }
 
-    const openAt = $("openTime").value ? `${shiftDate}T${$("openTime").value}:00+05:30` : null;
+    const openAt = openTime ? `${shiftDate}T${openTime}:00+05:30` : null;
     let closeAt = null;
-    if ($("closeTime").value) {
-      let cDate = shiftDate;
-      if (dt.isNextDay) {
-        const d = new Date(shiftDate + "T00:00:00");
-        d.setDate(d.getDate() + 1);
-        cDate = d.toISOString().slice(0, 10);
-      }
-      closeAt = `${cDate}T${$("closeTime").value}:00+05:30`;
+    if (closeTime) {
+      const cDate = dt.isNextDay ? addDaysToISODate(shiftDate, 1) : shiftDate;
+      closeAt = `${cDate}T${closeTime}:00+05:30`;
     }
 
     const shiftRow = {
@@ -896,6 +1548,16 @@
       shift_type: $("shiftType").value,
       machine_id: $("machineId").value,
       dsm_id: currentProfile.id,
+      staff_member_id: selectedPerson ? selectedPerson.id : null,
+      staff_member_name: selectedPerson ? selectedPerson.full_name : null,
+      staff_member_qr_code: selectedPerson ? selectedPerson.qr_code : null,
+      submitted_device_id: currentProfile.role === "staff" ? deviceId : null,
+      device_verified: deviceVerified,
+      enabled_nozzles: enabledNozzles,
+      phonepe_in_at: phonepeInTime ? `${shiftDate}T${phonepeInTime}:00+05:30` : null,
+      phonepe_out_at: phonepeOutTime
+        ? `${phonepeCrossesDay ? addDaysToISODate(shiftDate, 1) : shiftDate}T${phonepeOutTime}:00+05:30`
+        : null,
       petrol_rate: pRate,
       diesel_rate: dRate,
       petrol_test_l: Number($("petrolTest").value) || 0,
@@ -918,14 +1580,22 @@
       jasta_kami: res.jastaKami
     };
 
-    const meterRows = [
-      { nozzle_code: "A1", fuel_type: "petrol", opening_reading: Number($("a1Open").value) || 0, closing_reading: Number($("a1Close").value) || 0 },
-      { nozzle_code: "B1", fuel_type: "petrol", opening_reading: Number($("b1Open").value) || 0, closing_reading: Number($("b1Close").value) || 0 },
-      { nozzle_code: "A2", fuel_type: "diesel", opening_reading: Number($("a2Open").value) || 0, closing_reading: Number($("a2Close").value) || 0 },
-      { nozzle_code: "B2", fuel_type: "diesel", opening_reading: Number($("b2Open").value) || 0, closing_reading: Number($("b2Close").value) || 0 }
+    const nozzleConfig = [
+      { key: "a1", nozzle_code: "A1", fuel_type: "petrol" },
+      { key: "b1", nozzle_code: "B1", fuel_type: "petrol" },
+      { key: "a2", nozzle_code: "A2", fuel_type: "diesel" },
+      { key: "b2", nozzle_code: "B2", fuel_type: "diesel" }
     ];
+    const meterRows = nozzleConfig
+      .filter(({ key }) => $(`${key}Enabled`).checked)
+      .map(({ key, nozzle_code, fuel_type }) => ({
+        nozzle_code,
+        fuel_type,
+        opening_reading: Number($(`${key}Open`).value),
+        closing_reading: Number($(`${key}Close`).value)
+      }));
 
-    const oilRows = oilEntries.map(o => ({
+    const oilRows = oilEntries.map((o) => ({
       product_id: o.product_id,
       product_name: o.name,
       qty: o.qty,
@@ -934,8 +1604,26 @@
     }));
 
     const udhariRows = [
-      ...udhariGiven.map(u => ({ customer_name: u.name, tx_type: "given", amount: u.amount, tx_date: shiftDate, created_by: currentProfile.id })),
-      ...udhariJama.map(u => ({ customer_name: u.name, tx_type: "jama", amount: u.amount, tx_date: shiftDate, created_by: currentProfile.id }))
+      ...ugEntries.map((u) => ({
+        customer_name: u.name,
+        tx_type: "given",
+        amount: u.amount,
+        tx_date: shiftDate,
+        created_by: currentProfile.id,
+        via_staff_member_id: u.via_id,
+        via_staff_member_name: u.via_name,
+        via_staff_member_qr_code: u.via_qr_code
+      })),
+      ...ujEntries.map((u) => ({
+        customer_name: u.name,
+        tx_type: "jama",
+        amount: u.amount,
+        tx_date: shiftDate,
+        created_by: currentProfile.id,
+        via_staff_member_id: u.via_id,
+        via_staff_member_name: u.via_name,
+        via_staff_member_qr_code: u.via_qr_code
+      }))
     ];
 
     $("submitShiftBtn").disabled = true;
@@ -949,31 +1637,83 @@
     }
   });
 
-  // ==================== WHATSAPP SHARE ====================
-  $("shareWaBtn").addEventListener("click", () => {
-    const { dt, res } = recalc();
-    const lines = [
-      `*PARAG PETROLEUM — SHIFT SLIP*`,
-      `DSM: ${currentProfile.full_name} | Machine: #${$("machineId").value} (${$("shiftType").value.toUpperCase()})`,
-      `Date: ${dt.openDateStr || $("shiftDate").value}`,
-      dt.hasAnyTime ? `Time: ${dt.openDisplay} to ${dt.closeDisplay}${dt.isNextDay ? " (+1 Day)" : ""}` : "",
-      `----------------`,
-      `Petrol: ${res.netPetrol.toFixed(2)} L (₹${formatINR(res.petrolSale)})`,
-      `Diesel: ${res.netDiesel.toFixed(2)} L (₹${formatINR(res.dieselSale)})`,
-      `Oil Pouches: ₹${formatINR(res.oilPouchSale)}`,
-      `*Total Shift Sale: ₹${formatINR(res.totalShiftSale)}*`,
-      oilEntries.length ? `Oil Bottles: ₹${formatINR(res.oilBottleTotal)}` : "",
-      `PhonePe: ₹${formatINR($("phonepeAmt").value)} | Card: ₹${formatINR($("cardAmt").value)}`,
-      `Entry: ₹${formatINR($("entryAmt").value)} | Ghar Gadi: ₹${formatINR($("gharGadiAmt").value)}`,
-      udhariGiven.length ? `Udhari Given: ₹${formatINR(res.udhariGivenTotal)}` : "",
-      udhariJama.length ? `Udhari Jama: ₹${formatINR(res.udhariJamaTotal)}` : "",
-      `----------------`,
-      `*Net Cash Due: ₹${formatINR(res.netCashDue)}*`,
-      `Cash Submitted: ₹${formatINR(res.cashSubmitted)}`,
-      `${res.statusLabel}: ₹${formatINR(Math.abs(res.jastaKami))}`
-    ].filter(Boolean);
+  // ==================== WHATSAPP COPY & SHARE ====================
+  function buildSummaryText() {
+    const { dt, res, oilEntries, ugEntries, ujEntries } = recalc();
+    const dsmName = currentProfile ? currentProfile.full_name : "DSM";
+    const qrCode = $("qrSelect").value || "--";
+    const selectedPerson = staffMembers.find((person) => person.id === $("staffMemberSelect").value);
+    const shiftPerson = selectedPerson ? `${selectedPerson.full_name} (QR: ${selectedPerson.qr_code})` : "Not selected";
+    const timeLine = dt.hasAnyTime ? `*Open:* ${dt.openDisplay} | *Close:* ${dt.closeDisplay}${dt.isNextDay ? " (+1 Day)" : ""}\n` : "";
 
-    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    const uText = ugEntries.length ? ugEntries.map((u, i) => `${i + 1}. ${u.name}: ₹${formatINR(u.amount)}${u.via_name ? ` (Via: ${u.via_name}, QR: ${u.via_qr_code})` : ""}`).join("\n") : "• None";
+    const ujText = ujEntries.length ? ujEntries.map((u, i) => `${i + 1}. ${u.name}: ₹${formatINR(u.amount)}${u.via_name ? ` (Via: ${u.via_name}, QR: ${u.via_qr_code})` : ""}`).join("\n") : "• None";
+    const oText = oilEntries.length ? oilEntries.map((o, i) => `${i + 1}. ${o.name} (${o.qty}×₹${o.rate}): ₹${formatINR(o.qty * o.rate)}`).join("\n") : "• None";
+
+    return `*PARAG PETROLEUM - SHIFT REPORT*
+*DSM:* ${dsmName} | *Shift Person:* ${shiftPerson} | *PhonePe QR:* ${qrCode} | *Machine:* #${$("machineId").value}
+*Date:* ${dt.openDateStr || "--"} | *Shift:* ${$("shiftType").value.toUpperCase()}
+${timeLine}--------------------------
+*PhonePe Time:* ${getTimeValue("phonepeInHour", "phonepeInMin") || "--"} to ${getTimeValue("phonepeOutHour", "phonepeOutMin") || "--"}
+--------------------------
+• A1 (P): ${$("tA1Open").textContent} -> ${$("tA1Close").textContent} = ${$("tA1Diff").textContent} L
+• B1 (P): ${$("tB1Open").textContent} -> ${$("tB1Close").textContent} = ${$("tB1Diff").textContent} L
+• A2 (D): ${$("tA2Open").textContent} -> ${$("tA2Close").textContent} = ${$("tA2Diff").textContent} L
+• B2 (D): ${$("tB2Open").textContent} -> ${$("tB2Close").textContent} = ${$("tB2Diff").textContent} L
+--------------------------
+*Petrol:* ${res.netPetrol.toFixed(2)} L = ₹${formatINR(res.petrolSale)}
+*Diesel:* ${res.netDiesel.toFixed(2)} L = ₹${formatINR(res.dieselSale)}
+*Oil Pouch:* ₹${formatINR(res.oilPouchSale)}
+*TOTAL SHIFT SALE:* ₹${formatINR(res.totalShiftSale)}
+(-) PhonePe: ₹${formatINR($("phonepeAmt").value)}
+(-) Card: ₹${formatINR($("cardAmt").value)}
+(-) Entry: ₹${formatINR($("entryAmt").value)}
+(+) Oil Bottles: ₹${formatINR(res.oilBottleTotal)}
+(+) Udhari Jama: ₹${formatINR(res.udhariJamaTotal)}
+(-) Udhari Given: ₹${formatINR(res.udhariGivenTotal)}
+(-) घर गाडी: ₹${formatINR($("gharGadiAmt").value)}
+(-) Personal: ₹${formatINR($("personalAmt").value)}
+--------------------------
+*NET CASH DUE:* ₹${formatINR(res.netCashDue)}
+*CASH SUBMITTED:* ₹${formatINR(res.cashSubmitted)}
+*STATUS:* ${res.statusLabel} (${$("statusDiff").textContent})
+--------------------------
+*UDHARI GIVEN:*
+${uText}
+--------------------------
+*UDHARI JAMA:*
+${ujText}
+--------------------------
+*OIL BOTTLES:*
+${oText}`;
+  }
+
+  function showFallbackBox(msg) {
+    $("copyFallbackText").value = msg;
+    $("copyFallbackBox").style.display = "block";
+    $("copyFallbackText").focus();
+    $("copyFallbackText").select();
+  }
+
+  $("closeFallbackBtn").addEventListener("click", () => {
+    $("copyFallbackBox").style.display = "none";
+  });
+
+  $("copyWaBtn").addEventListener("click", async () => {
+    const msg = buildSummaryText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(msg);
+        showMsg("Shift summary copied for WhatsApp.");
+        return;
+      }
+    } catch {}
+    showFallbackBox(msg);
+  });
+
+  $("shareWaBtn").addEventListener("click", () => {
+    const msg = buildSummaryText();
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
   });
 
   // ==================== MANAGER / ADMIN VIEWS ====================
@@ -981,43 +1721,49 @@
     $("dsrBody").innerHTML = `<tr><td colspan="8">Loading...</td></tr>`;
     try {
       const rows = await getDailyDSR(14);
-      if (!rows.length) {
-        $("dsrBody").innerHTML = `<tr><td colspan="8">No shifts recorded yet.</td></tr>`;
-        return;
-      }
-      $("dsrBody").innerHTML = rows.map(r => `
+      $("dsrBody").innerHTML = rows.length ? rows.map((r) => `
         <tr>
-          <td>${r.shift_date}</td>
-          <td class="num">${r.total_shifts}</td>
-          <td class="num">${Number(r.net_petrol_l).toFixed(2)}</td>
-          <td class="num">${Number(r.net_diesel_l).toFixed(2)}</td>
-          <td class="num">₹${formatINR(r.oil_bottle_total)}</td>
-          <td class="num">₹${formatINR(r.phonepe_total)}</td>
-          <td class="num">₹${formatINR(r.cash_submitted)}</td>
-          <td class="num" style="color:${r.net_jasta_kami < 0 ? "var(--red)" : "var(--green)"};font-weight:700;">₹${formatINR(r.net_jasta_kami)}</td>
-        </tr>`).join("");
+          <td>${escapeHtml(r.shift_date)}</td>
+          <td class="num">${escapeHtml(r.total_shifts)}</td>
+          <td class="num">${escapeHtml(Number(r.net_petrol_l).toFixed(2))}</td>
+          <td class="num">${escapeHtml(Number(r.net_diesel_l).toFixed(2))}</td>
+          <td class="num">₹${escapeHtml(formatINR(r.oil_bottle_total))}</td>
+          <td class="num">₹${escapeHtml(formatINR(r.phonepe_total))}</td>
+          <td class="num">₹${escapeHtml(formatINR(r.cash_submitted))}</td>
+          <td class="num" style="color:${Number(r.net_jasta_kami) < 0 ? "var(--red)" : "var(--green)"};font-weight:700;">₹${escapeHtml(formatINR(r.net_jasta_kami))}</td>
+        </tr>`).join("") : `<tr><td colspan="8">No shifts recorded yet.</td></tr>`;
     } catch (err) {
-      $("dsrBody").innerHTML = `<tr><td colspan="8">${err.message}</td></tr>`;
+      $("dsrBody").innerHTML = `<tr><td colspan="8">${escapeHtml(err.message)}</td></tr>`;
     }
   }
 
   async function loadUdhari() {
     $("udhariBody").innerHTML = `<tr><td colspan="4">Loading...</td></tr>`;
+    $("udhariTransactionsBody").innerHTML = `<tr><td colspan="5">Loading...</td></tr>`;
     try {
-      const rows = await getUdhariLedger();
-      if (!rows.length) {
-        $("udhariBody").innerHTML = `<tr><td colspan="4">No Udhari entries yet.</td></tr>`;
-        return;
-      }
-      $("udhariBody").innerHTML = rows.map(r => `
+      const [rows, transactions] = await Promise.all([getUdhariLedger(), getUdhariTransactions()]);
+      $("udhariBody").innerHTML = rows.length ? rows.map((r) => {
+        const pending = Number(r.pending_balance) || 0;
+        const status = pending > 0.005 ? `₹${formatINR(pending)} pending` : "Nil";
+        return `
         <tr>
-          <td>${r.customer_name}</td>
-          <td class="num">₹${formatINR(r.total_given)}</td>
-          <td class="num">₹${formatINR(r.total_jama)}</td>
-          <td class="num" style="font-weight:700;color:${r.pending_balance > 0 ? "var(--red)" : "var(--green)"};">₹${formatINR(r.pending_balance)}</td>
-        </tr>`).join("");
+          <td>${escapeHtml(r.customer_name)}</td>
+          <td class="num">₹${escapeHtml(formatINR(r.total_given))}</td>
+          <td class="num">₹${escapeHtml(formatINR(r.total_jama))}</td>
+          <td class="num" style="font-weight:700;color:${pending > 0.005 ? "var(--red)" : "var(--green)"};">${escapeHtml(status)}</td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="4">No Udhari entries yet.</td></tr>`;
+      $("udhariTransactionsBody").innerHTML = transactions.length ? transactions.map((t) => `
+        <tr>
+          <td>${escapeHtml(t.tx_date)}</td>
+          <td>${escapeHtml(t.customer_name)}</td>
+          <td>${t.tx_type === "given" ? "Given" : "Received"}</td>
+          <td class="num">₹${escapeHtml(formatINR(t.amount))}</td>
+          <td>${escapeHtml(t.via_staff_member_name ? `${t.via_staff_member_name} (QR: ${t.via_staff_member_qr_code})` : "-")}</td>
+        </tr>`).join("") : `<tr><td colspan="5">No Udhari transactions yet.</td></tr>`;
     } catch (err) {
-      $("udhariBody").innerHTML = `<tr><td colspan="4">${err.message}</td></tr>`;
+      $("udhariBody").innerHTML = `<tr><td colspan="4">${escapeHtml(err.message)}</td></tr>`;
+      $("udhariTransactionsBody").innerHTML = `<tr><td colspan="5">${escapeHtml(err.message)}</td></tr>`;
     }
   }
 
@@ -1025,29 +1771,158 @@
     $("varBody").innerHTML = `<tr><td colspan="6">Loading...</td></tr>`;
     try {
       const rows = await getStaffVariance();
-      if (!rows.length) {
-        $("varBody").innerHTML = `<tr><td colspan="6">No shift data yet.</td></tr>`;
-        return;
-      }
-      $("varBody").innerHTML = rows.map(r => `
+      $("varBody").innerHTML = rows.length ? rows.map((r) => `
         <tr>
-          <td>${r.dsm_name}</td>
-          <td>${r.qr_code || "-"}</td>
-          <td class="num">${r.shifts_count}</td>
-          <td class="num" style="color:var(--red);">₹${formatINR(r.total_kami)}</td>
-          <td class="num" style="color:var(--blue);">₹${formatINR(r.total_jasta)}</td>
-          <td class="num" style="font-weight:700;">₹${formatINR(r.cumulative_jasta_kami)}</td>
-        </tr>`).join("");
+          <td>${escapeHtml(r.dsm_name)}</td>
+          <td>${escapeHtml(r.qr_code || "-")}</td>
+          <td class="num">${escapeHtml(r.shifts_count)}</td>
+          <td class="num" style="color:var(--red);">₹${escapeHtml(formatINR(r.total_kami))}</td>
+          <td class="num" style="color:var(--blue);">₹${escapeHtml(formatINR(r.total_jasta))}</td>
+          <td class="num" style="font-weight:700;">₹${escapeHtml(formatINR(r.cumulative_jasta_kami))}</td>
+        </tr>`).join("") : `<tr><td colspan="6">No shift data yet.</td></tr>`;
     } catch (err) {
-      $("varBody").innerHTML = `<tr><td colspan="6">${err.message}</td></tr>`;
+      $("varBody").innerHTML = `<tr><td colspan="6">${escapeHtml(err.message)}</td></tr>`;
     }
   }
+
+  async function loadDevices() {
+    $("devicesBody").innerHTML = `<tr><td colspan="6">Loading...</td></tr>`;
+    try {
+      const devices = await getStaffDevices();
+      $("devicesBody").innerHTML = devices.length ? devices.map((device) => `
+        <tr>
+          <td style="word-break:break-all;">${escapeHtml(device.device_id)}</td>
+          <td>${escapeHtml(device.device_label || "-")}</td>
+          <td>${device.active ? "Approved" : "Pending"}</td>
+          <td>${escapeHtml(device.total_entry_count || 0)} (${escapeHtml(device.verified_entry_count || 0)} verified)</td>
+          <td>${escapeHtml(device.created_at || "-")}</td>
+          <td>
+            <button type="button" class="btn-sm" data-device-id="${escapeHtml(device.device_id)}" data-active="${!device.active}">
+              ${device.active ? "Revoke" : "Approve"}
+            </button>
+            <button type="button" class="btn-outline" data-view-device="${escapeHtml(device.device_id)}" style="margin-top:4px;">View</button>
+          </td>
+        </tr>`).join("") : `<tr><td colspan="6">No devices registered.</td></tr>`;
+      $("devicesBody").querySelectorAll("button[data-device-id]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            await setStaffDeviceStatus(button.dataset.deviceId, button.dataset.active === "true");
+            showMsg("Device status updated.");
+            await loadDevices();
+          } catch (err) {
+            showMsg("Device update failed: " + err.message, true);
+            button.disabled = false;
+          }
+        });
+      });
+      $("devicesBody").querySelectorAll("button[data-view-device]").forEach((button) => {
+        button.addEventListener("click", () => loadDeviceEntries(button.dataset.viewDevice));
+      });
+    } catch (err) {
+      $("devicesBody").innerHTML = `<tr><td colspan="6">${escapeHtml(err.message)}</td></tr>`;
+    }
+  }
+
+  async function loadDeviceEntries(deviceId) {
+    $("deviceEntriesBody").textContent = "Loading...";
+    try {
+      const entries = await getDeviceEntries(deviceId);
+      $("deviceEntriesBody").innerHTML = entries.length
+        ? `<strong style="display:block;margin-bottom:6px;">Device: ${escapeHtml(deviceId)}</strong>
+           <table class="report-table"><thead><tr><th>Date</th><th>Shift</th><th>Machine</th><th>Staff / QR</th><th>Verified</th></tr></thead>
+           <tbody>${entries.map((entry) => `
+             <tr>
+               <td>${escapeHtml(entry.shift_date)}</td>
+               <td>${escapeHtml(entry.shift_type)}</td>
+               <td>${escapeHtml(entry.machine_id)}</td>
+               <td>${escapeHtml(entry.staff_member_name || "-")} / ${escapeHtml(entry.staff_member_qr_code || "-")}</td>
+               <td>${entry.device_verified ? "Yes" : "Pending"}</td>
+             </tr>`).join("")}</tbody></table>`
+        : `No entries for ${escapeHtml(deviceId)}.`;
+    } catch (err) {
+      $("deviceEntriesBody").textContent = err.message;
+    }
+  }
+
+  async function loadAdminStaffMembers() {
+    try {
+      const members = await getStaffMembers();
+      $("staffPersonList").innerHTML = members.length
+        ? members.map((person) => `
+            <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2e8f0;">
+              <span>${escapeHtml(person.full_name)} — ${escapeHtml(person.qr_code)}</span>
+              <button type="button" class="btn-sm" data-edit-staff="${escapeHtml(person.id)}"
+                data-name="${escapeHtml(person.full_name)}" data-qr="${escapeHtml(person.qr_code)}">Edit</button>
+            </div>`).join("")
+        : "No staff persons.";
+      $("staffPersonList").querySelectorAll("[data-edit-staff]").forEach((button) => {
+        button.addEventListener("click", () => {
+          $("staffName").value = button.dataset.name;
+          $("staffQr").value = button.dataset.qr;
+          $("staffName").dataset.editId = button.dataset.editStaff;
+        });
+      });
+    } catch (err) {
+      $("staffPersonList").textContent = err.message;
+    }
+  }
+
+  async function loadAdminStock() {
+    try {
+      const stock = await getAdminStock();
+      $("stockList").innerHTML = stock.length
+        ? stock.map((item) => `
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;">
+              <span>${escapeHtml(item.category)} — ${escapeHtml(item.item_name || "Pouch")}</span>
+              <strong>${escapeHtml(item.balance)}</strong>
+            </div>`).join("")
+        : "No stock records.";
+    } catch (err) {
+      $("stockList").textContent = err.message;
+    }
+  }
+
+  $("staffPersonForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await saveStaffMember($("staffName").dataset.editId || null, $("staffName").value.trim(), $("staffQr").value.trim());
+      $("staffName").value = "";
+      $("staffQr").value = "";
+      delete $("staffName").dataset.editId;
+      showMsg("Staff person saved.");
+      await loadAdminStaffMembers();
+    } catch (err) {
+      showMsg("Staff save failed: " + err.message, true);
+    }
+  });
+
+  $("stockForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const category = $("stockCategory").value;
+    const itemName = category === "oil_bottle" ? $("stockName").value.trim() : "";
+    const quantity = Number($("stockQty").value);
+    if (category === "oil_bottle" && !itemName) {
+      return showMsg("Enter an oil bottle item name.", true);
+    }
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      return showMsg("Stock quantity must be a positive whole number.", true);
+    }
+    try {
+      await addStock(category, itemName, quantity);
+      $("stockQty").value = "";
+      showMsg("Stock added.");
+      await loadAdminStock();
+    } catch (err) {
+      showMsg("Stock update failed: " + err.message, true);
+    }
+  });
 
   $("refreshDSR").addEventListener("click", loadDSR);
   $("refreshUdhari").addEventListener("click", loadUdhari);
   $("refreshVar").addEventListener("click", loadVariance);
+  $("refreshDevices").addEventListener("click", loadDevices);
 
-  // Register Service Worker (if present)
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
