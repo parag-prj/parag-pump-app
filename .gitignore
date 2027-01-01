@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+.vscode/mcp.local.json
+node_modules/

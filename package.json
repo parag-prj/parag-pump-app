@@ -1,0 +1,7 @@
+{
+  "name": "parag-pump-app",
+  "private": true,
+  "devDependencies": {
+    "@modelcontextprotocol/server-postgres": "0.6.2"
+  }
+}

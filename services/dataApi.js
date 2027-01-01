@@ -35,17 +35,43 @@ export async function getLastClosingReadings(machineId) {
 }
 
 export async function submitShift(shiftRow, meterRows, oilRows, udhariRows) {
+  const normalizeUuid = (value) => {
+    if (value == null) return null;
+    const normalized = String(value).trim();
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(normalized)
+      ? normalized
+      : null;
+  };
+
+  const staffMemberId = normalizeUuid(shiftRow.staff_member_id);
+  const normalizedUdhariRows = udhariRows.map((row) => ({
+    ...row,
+    via_staff_member_id: normalizeUuid(row.via_staff_member_id)
+  }));
+
+  if (!staffMemberId) {
+    throw new Error("The selected shift person has an invalid ID. Reload the page and select the person again.");
+  }
+  if (normalizedUdhariRows.some((row) => row.via_staff_member_id == null)) {
+    throw new Error("One or more Udhari entries has an invalid handled-by person. Reload and select it again.");
+  }
+
   const { data: shiftId, error } = await supabase.rpc("submit_shift_atomic", {
-    p_shift: shiftRow,
+    p_shift: {
+      ...shiftRow,
+      staff_member_id: staffMemberId
+    },
     p_meter_readings: meterRows,
     p_oil_sales: oilRows,
-    p_udhari_transactions: udhariRows,
-    p_staff_member_id: shiftRow.staff_member_id,
+    p_udhari_transactions: normalizedUdhariRows,
+    p_staff_member_id: staffMemberId,
     p_device_id: shiftRow.submitted_device_id
   });
   if (error) throw error;
-  if (!shiftId) throw new Error("The shift was not created.");
-  return shiftId;
+  if (shiftId == null || String(shiftId).trim() === "") {
+    throw new Error("The shift was not created.");
+  }
+  return String(shiftId);
 }
 
 export async function getStaffMembers() {

@@ -1,14 +1,16 @@
+DROP FUNCTION IF EXISTS public.submit_shift_atomic(jsonb, jsonb, jsonb, jsonb, uuid, text);
+
 CREATE OR REPLACE FUNCTION public.submit_shift_atomic(
   p_shift jsonb,
   p_meter_readings jsonb DEFAULT '[]'::jsonb,
   p_oil_sales jsonb DEFAULT '[]'::jsonb,
   p_udhari_transactions jsonb DEFAULT '[]'::jsonb
 )
-RETURNS uuid
+RETURNS bigint
 LANGUAGE plpgsql
 AS $$
 DECLARE
-  v_shift_id uuid;
+  v_shift_id bigint;
 BEGIN
   IF auth.uid() IS NULL OR (p_shift->>'dsm_id')::uuid <> auth.uid() THEN
     RAISE EXCEPTION 'Authenticated user does not match the shift DSM';
@@ -97,7 +99,7 @@ BEGIN
   )
   SELECT
     v_shift_id,
-    oil->>'product_id',
+    NULLIF(oil->>'product_id', '')::bigint,
     oil->>'product_name',
     (oil->>'qty')::integer,
     (oil->>'unit_price')::numeric,

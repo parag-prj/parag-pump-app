@@ -395,6 +395,12 @@
       margin-bottom: 10px;
       font-weight: 600;
     }
+    #appMsg {
+      position: sticky;
+      top: 64px;
+      z-index: 19;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
     .msg-err { background: #fee2e2; color: #991b1b; }
     .msg-ok { background: #dcfce7; color: #166534; }
   </style>
@@ -1629,7 +1635,11 @@
     $("submitShiftBtn").disabled = true;
     try {
       const shiftId = await submitShift(shiftRow, meterRows, oilRows, udhariRows);
-      showMsg(`Shift #${shiftId} saved to database successfully.`);
+      showMsg(`Shift #${shiftId} submitted successfully. The settlement has been saved.`);
+      $("submitShiftBtn").textContent = "Submitted";
+      setTimeout(() => {
+        $("submitShiftBtn").textContent = "Send Shift";
+      }, 3000);
     } catch (err) {
       showMsg("Save failed: " + err.message, true);
     } finally {
